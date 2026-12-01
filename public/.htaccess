@@ -1,0 +1,19 @@
+# public/.htaccess
+
+RewriteEngine On
+
+# Kalau request-nya adalah file atau folder yang BENERAN ada
+# (misal /assets/css/style.css, /uploads/bukti/foto.jpg),
+# biarin Apache yang nanganin langsung, jangan diarahkan ke index.php
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Selain itu, semua request diarahkan ke index.php,
+# nanti Router.php yang baca path-nya dari $_SERVER['REQUEST_URI']
+RewriteRule ^ index.php [L]
+
+# Cegah akses langsung ke file sensitif kalau somehow ke-expose
+<FilesMatch "\.(sql|md|json)$">
+    Require all denied
+</FilesMatch>
