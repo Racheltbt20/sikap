@@ -17,7 +17,7 @@ class Pelanggaran
 
         $stmt = $db->prepare(
             "SELECT pelanggaran.*, siswa.nama AS nama_siswa, jenis_pelanggaran.nama_pelanggaran,
-                    jenis_pelanggaran.poin_pelanggaran,
+                    pelanggaran.poin AS poin_pelanggaran,
                     COALESCE(users.nama, '(Akun telah dihapus)') AS nama_pencatat
             FROM pelanggaran
             JOIN siswa ON siswa.id = pelanggaran.siswa_id
@@ -48,13 +48,13 @@ class Pelanggaran
         $db = Database::getConnection();
         $stmt = $db->query(
             "SELECT pelanggaran.*, siswa.nama AS nama_siswa, jenis_pelanggaran.nama_pelanggaran,
-                    jenis_pelanggaran.poin_pelanggaran,
+                    pelanggaran.poin AS poin_pelanggaran,
                     COALESCE(users.nama, '(Akun telah dihapus)') AS nama_pencatat
-             FROM pelanggaran
-             JOIN siswa ON siswa.id = pelanggaran.siswa_id
-             JOIN jenis_pelanggaran ON jenis_pelanggaran.id = pelanggaran.jenis_pelanggaran_id
-             LEFT JOIN users ON users.id = pelanggaran.user_id
-             ORDER BY pelanggaran.tanggal DESC, pelanggaran.id DESC"
+            FROM pelanggaran
+            JOIN siswa ON siswa.id = pelanggaran.siswa_id
+            JOIN jenis_pelanggaran ON jenis_pelanggaran.id = pelanggaran.jenis_pelanggaran_id
+            LEFT JOIN users ON users.id = pelanggaran.user_id
+            ORDER BY pelanggaran.tanggal DESC, pelanggaran.id DESC"
         );
         return $stmt->fetchAll();
     }
@@ -64,15 +64,36 @@ class Pelanggaran
     {
         $db = Database::getConnection();
         $stmt = $db->prepare(
-            "SELECT pelanggaran.*, jenis_pelanggaran.nama_pelanggaran, jenis_pelanggaran.poin_pelanggaran,
+            "SELECT pelanggaran.*, jenis_pelanggaran.nama_pelanggaran, pelanggaran.poin AS poin_pelanggaran,
                     COALESCE(users.nama, '(Akun telah dihapus)') AS nama_pencatat
-             FROM pelanggaran
-             JOIN jenis_pelanggaran ON jenis_pelanggaran.id = pelanggaran.jenis_pelanggaran_id
-             LEFT JOIN users ON users.id = pelanggaran.user_id
-             WHERE pelanggaran.siswa_id = :siswa_id
-             ORDER BY pelanggaran.tanggal DESC, pelanggaran.id DESC"
+            FROM pelanggaran
+            JOIN jenis_pelanggaran ON jenis_pelanggaran.id = pelanggaran.jenis_pelanggaran_id
+            LEFT JOIN users ON users.id = pelanggaran.user_id
+            WHERE pelanggaran.siswa_id = :siswa_id
+            ORDER BY pelanggaran.tanggal DESC, pelanggaran.id DESC"
         );
         $stmt->execute(['siswa_id' => $siswaId]);
+        return $stmt->fetchAll();
+    }
+
+    // Dipakai di Beranda: N pelanggaran paling baru, semua kelas & semua pencatat,
+    // sama persis buat ketiga role (bedanya cuma di tombol Aksi Cepat, itu urusan View)
+    public static function terbaru(int $limit = 5): array
+    {
+        $db = Database::getConnection();
+        $stmt = $db->prepare(
+            "SELECT pelanggaran.*, siswa.nama AS nama_siswa, jenis_pelanggaran.nama_pelanggaran,
+                    pelanggaran.poin AS poin_pelanggaran,
+                    COALESCE(users.nama, '(Akun telah dihapus)') AS nama_pencatat
+            FROM pelanggaran
+            JOIN siswa ON siswa.id = pelanggaran.siswa_id
+            JOIN jenis_pelanggaran ON jenis_pelanggaran.id = pelanggaran.jenis_pelanggaran_id
+            LEFT JOIN users ON users.id = pelanggaran.user_id
+            ORDER BY pelanggaran.tanggal DESC, pelanggaran.id DESC
+            LIMIT :limit"
+        );
+        $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
+        $stmt->execute();
         return $stmt->fetchAll();
     }
 
@@ -81,29 +102,30 @@ class Pelanggaran
         $db = Database::getConnection();
         $stmt = $db->prepare(
             "SELECT pelanggaran.*, siswa.nama AS nama_siswa, jenis_pelanggaran.nama_pelanggaran,
-                    jenis_pelanggaran.poin_pelanggaran, jenis_pelanggaran.nama_kategori,
+                    pelanggaran.poin AS poin_pelanggaran, jenis_pelanggaran.nama_kategori,
                     COALESCE(users.nama, '(Akun telah dihapus)') AS nama_pencatat
-             FROM pelanggaran
-             JOIN siswa ON siswa.id = pelanggaran.siswa_id
-             JOIN jenis_pelanggaran ON jenis_pelanggaran.id = pelanggaran.jenis_pelanggaran_id
-             LEFT JOIN users ON users.id = pelanggaran.user_id
-             WHERE pelanggaran.id = :id LIMIT 1"
+            FROM pelanggaran
+            JOIN siswa ON siswa.id = pelanggaran.siswa_id
+            JOIN jenis_pelanggaran ON jenis_pelanggaran.id = pelanggaran.jenis_pelanggaran_id
+            LEFT JOIN users ON users.id = pelanggaran.user_id
+            WHERE pelanggaran.id = :id LIMIT 1"
         );
         $stmt->execute(['id' => $id]);
         return $stmt->fetch() ?: null;
     }
 
-    public static function create(int $siswaId, int $userId, int $jenisPelanggaranId, string $tanggal, ?string $fotoBukti): int
+    public static function create(int $siswaId, int $userId, int $jenisPelanggaranId, float $poin, string $tanggal, ?string $fotoBukti): int
     {
         $db = Database::getConnection();
         $stmt = $db->prepare(
-            'INSERT INTO pelanggaran (siswa_id, user_id, jenis_pelanggaran_id, tanggal, foto_bukti)
-             VALUES (:siswa_id, :user_id, :jenis_id, :tanggal, :foto)'
+            'INSERT INTO pelanggaran (siswa_id, user_id, jenis_pelanggaran_id, poin, tanggal, foto_bukti)
+            VALUES (:siswa_id, :user_id, :jenis_id, :poin, :tanggal, :foto)'
         );
         $stmt->execute([
             'siswa_id'  => $siswaId,
             'user_id'   => $userId,
             'jenis_id'  => $jenisPelanggaranId,
+            'poin'      => $poin,
             'tanggal'   => $tanggal,
             'foto'      => $fotoBukti,
         ]);

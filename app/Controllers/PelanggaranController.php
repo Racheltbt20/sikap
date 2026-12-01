@@ -69,7 +69,7 @@ class PelanggaranController
     // Use case (3): catat pelanggaran siswa, hanya Bidang Kesiswaan & Guru
     public function store(Request $request): void
     {
-        Auth::requireRole(['kesiswaan', 'guru']);
+        Auth::requireRole(['kesiswaan', 'guru', 'kepala_sekolah']);
 
         $siswaId           = (int) $request->input('siswa_id');
         $jenisPelanggaranId = (int) $request->input('jenis_pelanggaran_id');
@@ -108,6 +108,7 @@ class PelanggaranController
             $siswaId,
             (int) Auth::id(),
             $jenisPelanggaranId,
+            (float) $jenisPelanggaran['poin_pelanggaran'],
             $tanggal,
             $fotoFileName
         );

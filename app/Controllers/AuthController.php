@@ -63,10 +63,8 @@ class AuthController
     private function dashboardPathFor(string $role): string
     {
         return match ($role) {
-            'kesiswaan'      => '/pelanggaran',
-            'guru'           => '/pelanggaran',
-            'kepala_sekolah' => '/akumulasi-poin',
-            default          => '/login',
+            'kesiswaan', 'guru', 'kepala_sekolah' => '/beranda',
+            default                               => '/login',
         };
     }
 }

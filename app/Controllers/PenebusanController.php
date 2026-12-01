@@ -76,7 +76,7 @@ class PenebusanController
 
         // Sesuai use case (5): status awal selalu 'pending', poin BELUM dikurangi
         // di tahap ini - pengurangan poin baru terjadi pas diverifikasi 'selesai' (use case 6)
-        Penebusan::create($siswaId, (int) Auth::id(), $jenisPenebusanId, $tanggalAwal);
+        Penebusan::create($siswaId, (int) Auth::id(), $jenisPenebusanId, (float) $jenisPenebusan['poin_penebusan'], $tanggalAwal);
 
         Response::withMessage('/penebusan', 'success', 'Penebusan berhasil dicatat, menunggu verifikasi.');
     }

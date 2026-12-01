@@ -16,7 +16,7 @@ class Penebusan
         $total = (int) $db->query('SELECT COUNT(*) AS total FROM penebusan')->fetch()['total'];
 
         $stmt = $db->prepare(
-            "SELECT penebusan.*, siswa.nama AS nama_siswa, jenis_penebusan.nama_tugas, jenis_penebusan.poin_penebusan,
+            "SELECT penebusan.*, siswa.nama AS nama_siswa, jenis_penebusan.nama_tugas, penebusan.poin AS poin_penebusan,
                     COALESCE(users.nama, '(Akun telah dihapus)') AS nama_pencatat
             FROM penebusan
             JOIN siswa ON siswa.id = penebusan.siswa_id
@@ -42,7 +42,7 @@ class Penebusan
     {
         $db = Database::getConnection();
         $stmt = $db->query(
-            "SELECT penebusan.*, siswa.nama AS nama_siswa, jenis_penebusan.nama_tugas, jenis_penebusan.poin_penebusan,
+            "SELECT penebusan.*, siswa.nama AS nama_siswa, jenis_penebusan.nama_tugas, penebusan.poin AS poin_penebusan,
                     COALESCE(users.nama, '(Akun telah dihapus)') AS nama_pencatat
              FROM penebusan
              JOIN siswa ON siswa.id = penebusan.siswa_id
@@ -57,7 +57,7 @@ class Penebusan
     {
         $db = Database::getConnection();
         $stmt = $db->prepare(
-            "SELECT penebusan.*, jenis_penebusan.nama_tugas, jenis_penebusan.poin_penebusan,
+            "SELECT penebusan.*, jenis_penebusan.nama_tugas, penebusan.poin AS poin_penebusan,
                     COALESCE(users.nama, '(Akun telah dihapus)') AS nama_pencatat
              FROM penebusan
              JOIN jenis_penebusan ON jenis_penebusan.id = penebusan.jenis_penebusan_id
@@ -73,7 +73,7 @@ class Penebusan
     {
         $db = Database::getConnection();
         $stmt = $db->prepare(
-            "SELECT penebusan.*, siswa.nama AS nama_siswa, jenis_penebusan.nama_tugas, jenis_penebusan.poin_penebusan,
+            "SELECT penebusan.*, siswa.nama AS nama_siswa, jenis_penebusan.nama_tugas, penebusan.poin AS poin_penebusan,
                     COALESCE(users.nama, '(Akun telah dihapus)') AS nama_pencatat
              FROM penebusan
              JOIN siswa ON siswa.id = penebusan.siswa_id
@@ -85,17 +85,18 @@ class Penebusan
         return $stmt->fetch() ?: null;
     }
 
-    public static function create(int $siswaId, int $userId, int $jenisPenebusanId, string $tanggalAwal): int
+    public static function create(int $siswaId, int $userId, int $jenisPenebusanId, float $poin, string $tanggalAwal): int
     {
         $db = Database::getConnection();
         $stmt = $db->prepare(
-            "INSERT INTO penebusan (siswa_id, user_id, jenis_penebusan_id, tanggal_awal, status)
-             VALUES (:siswa_id, :user_id, :jenis_id, :tanggal, 'pending')"
+            "INSERT INTO penebusan (siswa_id, user_id, jenis_penebusan_id, poin, tanggal_awal, status)
+            VALUES (:siswa_id, :user_id, :jenis_id, :poin, :tanggal, 'pending')"
         );
         $stmt->execute([
             'siswa_id' => $siswaId,
             'user_id'  => $userId,
             'jenis_id' => $jenisPenebusanId,
+            'poin'     => $poin,
             'tanggal'  => $tanggalAwal,
         ]);
         return (int) $db->lastInsertId();

@@ -2,6 +2,7 @@
 // routes/web.php
 
 use App\Controllers\AuthController;
+use App\Controllers\BerandaController;
 use App\Controllers\PelanggaranController;
 use App\Controllers\PenebusanController;
 use App\Controllers\SiswaController;
@@ -15,6 +16,9 @@ use App\Controllers\AkumulasiPoinController;
 $router->get('/login', [AuthController::class, 'showLoginForm']);
 $router->post('/auth/login', [AuthController::class, 'login']);
 $router->post('/auth/logout', [AuthController::class, 'logout']);
+
+// ===== BERANDA =====
+$router->get('/beranda', [BerandaController::class, 'index']);
 
 // ===== PELANGGARAN =====
 $router->get('/pelanggaran', [PelanggaranController::class, 'index']);
