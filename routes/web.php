@@ -1,0 +1,63 @@
+<?php
+// routes/web.php
+
+use App\Controllers\AuthController;
+use App\Controllers\PelanggaranController;
+use App\Controllers\PenebusanController;
+use App\Controllers\SiswaController;
+use App\Controllers\KelasController;
+use App\Controllers\AkunController;
+use App\Controllers\JenisPelanggaranController;
+use App\Controllers\JenisPenebusanController;
+use App\Controllers\AkumulasiPoinController;
+
+// ===== AUTH =====
+$router->get('/login', [AuthController::class, 'showLoginForm']);
+$router->post('/auth/login', [AuthController::class, 'login']);
+$router->post('/auth/logout', [AuthController::class, 'logout']);
+
+// ===== PELANGGARAN =====
+$router->get('/pelanggaran', [PelanggaranController::class, 'index']);
+$router->get('/pelanggaran/{id}', [PelanggaranController::class, 'show']);
+$router->post('/pelanggaran', [PelanggaranController::class, 'store']);
+
+// ===== PENEBUSAN =====
+$router->get('/penebusan', [PenebusanController::class, 'index']);
+$router->post('/penebusan', [PenebusanController::class, 'store']);
+$router->put('/penebusan/{id}/verifikasi', [PenebusanController::class, 'verifikasi']);
+
+// ===== SISWA =====
+$router->get('/kelas/{idKelas}/siswa', [SiswaController::class, 'indexByKelas']);
+$router->get('/siswa/{id}', [SiswaController::class, 'show']);
+$router->get('/siswa/{id}/riwayat-pelanggaran', [PelanggaranController::class, 'riwayatSiswa']);
+$router->get('/siswa/{id}/riwayat-penebusan', [PenebusanController::class, 'riwayatSiswa']);
+$router->post('/siswa', [SiswaController::class, 'store']);
+$router->put('/siswa/{id}', [SiswaController::class, 'update']);
+$router->delete('/siswa/{id}', [SiswaController::class, 'destroy']);
+
+// ===== KELAS =====
+$router->get('/kelas', [KelasController::class, 'index']);
+$router->post('/kelas', [KelasController::class, 'store']);
+$router->put('/kelas/{id}', [KelasController::class, 'update']);
+
+// ===== AKUN & PERAN PENGGUNA =====
+$router->get('/akun', [AkunController::class, 'index']);
+$router->post('/akun', [AkunController::class, 'store']);
+$router->put('/akun/{id}', [AkunController::class, 'update']);
+$router->delete('/akun/{id}', [AkunController::class, 'destroy']);
+
+// ===== JENIS PELANGGARAN =====
+$router->get('/jenis-pelanggaran', [JenisPelanggaranController::class, 'index']);
+$router->get('/jenis-pelanggaran/{id}/cek-penggunaan', [JenisPelanggaranController::class, 'cekPenggunaan']);
+$router->post('/jenis-pelanggaran', [JenisPelanggaranController::class, 'store']);
+$router->put('/jenis-pelanggaran/{id}', [JenisPelanggaranController::class, 'update']);
+$router->delete('/jenis-pelanggaran/{id}', [JenisPelanggaranController::class, 'destroy']);
+
+// ===== JENIS PENEBUSAN =====
+$router->get('/jenis-penebusan', [JenisPenebusanController::class, 'index']);
+$router->post('/jenis-penebusan', [JenisPenebusanController::class, 'store']);
+$router->put('/jenis-penebusan/{id}', [JenisPenebusanController::class, 'update']);
+
+// ===== AKUMULASI POIN =====
+$router->get('/akumulasi-poin', [AkumulasiPoinController::class, 'index']);
+$router->get('/akumulasi-poin/export', [AkumulasiPoinController::class, 'export']);
