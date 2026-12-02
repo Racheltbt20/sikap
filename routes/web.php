@@ -51,7 +51,9 @@ $router->put('/kelas/{id}', [KelasController::class, 'update']);
 
 // ===== AKUN & PERAN PENGGUNA =====
 $router->get('/akun', [AkunController::class, 'index']);
+$router->get('/akun/tambah', [AkunController::class, 'create']);
 $router->post('/akun', [AkunController::class, 'store']);
+$router->get('/akun/{id}/edit', [AkunController::class, 'edit']);
 $router->put('/akun/{id}', [AkunController::class, 'update']);
 $router->delete('/akun/{id}', [AkunController::class, 'destroy']);
 

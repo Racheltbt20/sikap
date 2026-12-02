@@ -14,50 +14,72 @@ class AkunController
     {
         Auth::requireRole(['kesiswaan']);
 
-        $daftarAkun = User::all();
-
         Response::view('akun/index', [
-            'daftarAkun' => $daftarAkun,
+            'daftarAkun' => User::all(),
         ]);
     }
 
-    // Use case (15): tambah akun
+    // Use case (15): form tambah akun
+    public function create(Request $request): void
+    {
+        Auth::requireRole(['kesiswaan']);
+
+        $errors = $_SESSION['errors'] ?? [];
+        $old    = $_SESSION['old'] ?? [];
+        unset($_SESSION['errors'], $_SESSION['old']);
+
+        Response::view('akun/tambah', [
+            'old'    => $old,
+            'errors' => $errors,
+        ]);
+    }
+
+    // Use case (15): simpan akun baru
     public function store(Request $request): void
     {
         Auth::requireRole(['kesiswaan']);
 
-        $nama           = trim((string) $request->input('nama', ''));
-        $username       = trim((string) $request->input('username', ''));
-        $password       = (string) $request->input('password', '');
-        $passwordVerify = (string) $request->input('password_verify', '');
-        $role           = (string) $request->input('role', '');
+        $nama       = trim((string) $request->input('nama', ''));
+        $username   = trim((string) $request->input('username', ''));
+        $password   = (string) $request->input('password', '');
+        $verifikasi = (string) $request->input('verifikasi', '');
+        $role       = (string) $request->input('role', '');
 
         $rolesValid = ['guru', 'kesiswaan', 'kepala_sekolah'];
+        $errors     = [];
 
-        if ($nama === '' || $username === '' || $password === '' || $passwordVerify === '' || $role === '') {
-            Response::withMessage('/akun', 'error', 'Semua field wajib diisi.');
-            return;
+        if ($nama === '') {
+            $errors['nama'] = 'Nama wajib diisi.';
         }
 
-        if (!in_array($role, $rolesValid, true)) {
-            Response::withMessage('/akun', 'error', 'Role tidak valid.');
-            return;
+        if ($username === '') {
+            $errors['username'] = 'Username wajib diisi.';
+        } elseif (User::isUsernameTaken($username)) {
+            // Sesuai alur alternatif use case (15): username sudah terdaftar
+            $errors['username'] = 'Username sudah terdaftar.';
         }
 
-        // Sesuai alur alternatif use case (15): password dan verifikasi tidak sama
-        if ($password !== $passwordVerify) {
-            Response::withMessage('/akun', 'error', 'Password dan verifikasi password tidak sama.');
-            return;
+        if ($password === '') {
+            $errors['password'] = 'Password wajib diisi.';
+        } elseif (strlen($password) < 8) {
+            $errors['password'] = 'Password minimal 8 karakter.';
         }
 
-        if (strlen($password) < 8) {
-            Response::withMessage('/akun', 'error', 'Password minimal 8 karakter.');
-            return;
+        if ($password !== '' && $verifikasi === '') {
+            $errors['verifikasi'] = 'Verifikasi password wajib diisi.';
+        } elseif ($password !== '' && $password !== $verifikasi) {
+            // Sesuai alur alternatif use case (15): password dan verifikasi tidak sama
+            $errors['verifikasi'] = 'Verifikasi password tidak sama.';
         }
 
-        // Sesuai alur alternatif use case (15): username sudah terdaftar
-        if (User::isUsernameTaken($username)) {
-            Response::withMessage('/akun', 'error', 'Username sudah terdaftar.');
+        if ($role === '' || !in_array($role, $rolesValid, true)) {
+            $errors['role'] = 'Role wajib dipilih.';
+        }
+
+        if (!empty($errors)) {
+            $_SESSION['errors'] = $errors;
+            $_SESSION['old']    = ['nama' => $nama, 'username' => $username, 'role' => $role];
+            Response::redirect('/akun/tambah');
             return;
         }
 
@@ -66,7 +88,23 @@ class AkunController
         Response::withMessage('/akun', 'success', 'Akun berhasil dibuat.');
     }
 
-    // Use case (16): edit akun
+    // Form edit akun
+    public function edit(Request $request, string $id): void
+    {
+        Auth::requireRole(['kesiswaan']);
+
+        $akun = User::findById((int) $id);
+        if ($akun === null) {
+            Response::notFound();
+            return;
+        }
+
+        Response::view('akun/edit', [
+            'akun' => $akun,
+        ]);
+    }
+
+    // Use case (16): simpan perubahan akun
     public function update(Request $request, string $id): void
     {
         Auth::requireRole(['kesiswaan']);
@@ -77,15 +115,16 @@ class AkunController
             return;
         }
 
-        $nama     = trim((string) $request->input('nama', ''));
-        $username = trim((string) $request->input('username', ''));
-        $role     = (string) $request->input('role', '');
-        $password = (string) $request->input('password', ''); // boleh kosong = tidak diubah
+        $nama       = trim((string) $request->input('nama', ''));
+        $username   = trim((string) $request->input('username', ''));
+        $role       = (string) $request->input('role', '');
+        $password   = (string) $request->input('password', '');   // boleh kosong = tidak diubah
+        $verifikasi = (string) $request->input('verifikasi', '');
 
         $rolesValid = ['guru', 'kesiswaan', 'kepala_sekolah'];
 
         if ($nama === '' || $username === '' || $role === '') {
-            Response::withMessage("/akun", 'error', 'Nama, username, dan role wajib diisi.');
+            Response::withMessage('/akun', 'error', 'Nama, username, dan role wajib diisi.');
             return;
         }
 
@@ -99,10 +138,15 @@ class AkunController
             return;
         }
 
-        // Kalau password diisi, validasi dulu sebelum diteruskan ke Model
-        if ($password !== '' && strlen($password) < 8) {
-            Response::withMessage('/akun', 'error', 'Password baru minimal 8 karakter.');
-            return;
+        if ($password !== '') {
+            if (strlen($password) < 8) {
+                Response::withMessage('/akun', 'error', 'Password baru minimal 8 karakter.');
+                return;
+            }
+            if ($password !== $verifikasi) {
+                Response::withMessage('/akun', 'error', 'Verifikasi password tidak sama.');
+                return;
+            }
         }
 
         User::update((int) $id, $nama, $username, $role, $password !== '' ? $password : null);
@@ -121,16 +165,12 @@ class AkunController
             return;
         }
 
-        // Mencegah user Kesiswaan menghapus akunnya sendiri yang sedang login -
-        // kalau itu terjadi, dia langsung ke-logout paksa di tengah sesi
-        // dan sistem jadi aneh (masih "login" tapi akunnya udah nggak ada di DB)
+        // Mencegah user Kesiswaan menghapus akunnya sendiri yang sedang login
         if ((int) $id === Auth::id()) {
             Response::withMessage('/akun', 'error', 'Anda tidak dapat menghapus akun Anda sendiri.');
             return;
         }
 
-        // Kalau akun ini adalah wali kelas suatu kelas, FK wali_kelas_id otomatis
-        // di-SET NULL oleh database (lihat schema.sql), kelasnya tetap ada tapi jadi tanpa wali
         User::delete((int) $id);
 
         Response::withMessage('/akun', 'success', 'Akun berhasil dihapus.');

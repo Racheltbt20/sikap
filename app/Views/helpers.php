@@ -53,3 +53,16 @@ if (!function_exists('pagination_pages')) {
         return $result;
     }
 }
+
+if (!function_exists('label_role')) {
+    // Ubah role dari format database (kesiswaan/guru/kepala_sekolah) jadi label yang enak dibaca
+    function label_role(string $role): string
+    {
+        return match ($role) {
+            'kesiswaan'      => 'Kesiswaan',
+            'guru'           => 'Guru',
+            'kepala_sekolah' => 'Kepala Sekolah',
+            default          => $role,
+        };
+    }
+}
