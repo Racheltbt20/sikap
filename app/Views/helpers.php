@@ -66,3 +66,22 @@ if (!function_exists('label_role')) {
         };
     }
 }
+
+if (!function_exists('tgl_panjang')) {
+    // Ubah format tanggal dari database (YYYY-MM-DD) jadi format Indonesia panjang (D Bulan YYYY)
+    // Dipakai di halaman yang butuh tanggal lengkap (misalnya detail siswa)
+    function tgl_panjang(string $tgl): string
+    {
+        $bulan = ['', 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+        [$y, $m, $d] = explode('-', $tgl);
+        return (int) $d . ' ' . $bulan[(int) $m] . ' ' . $y;
+    }
+}
+
+if (!function_exists('label_status_penebusan')) {
+    // Samakan istilah status di database ('pending') dengan istilah yang dipakai di View ('menunggu')
+    function label_status_penebusan(string $status): string
+    {
+        return $status === 'pending' ? 'menunggu' : $status;
+    }
+}

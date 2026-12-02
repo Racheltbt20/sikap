@@ -33,6 +33,22 @@ class Kelas
         return $stmt->fetch() ?: null;
     }
 
+    // Dipakai di halaman "Kelola Data Siswa": daftar kelas beserta JUMLAH siswa per kelas,
+    // biar nggak query count terpisah tiap baris (sama kayak pola all() di atas).
+    public static function allWithJumlahSiswa(): array
+    {
+        $db = Database::getConnection();
+        $stmt = $db->query(
+            'SELECT kelas.*, users.nama AS nama_wali_kelas, COUNT(siswa.id) AS jumlah_siswa
+             FROM kelas
+             LEFT JOIN users ON users.id = kelas.wali_kelas_id
+             LEFT JOIN siswa ON siswa.kelas_id = kelas.id
+             GROUP BY kelas.id
+             ORDER BY kelas.nama_kelas ASC'
+        );
+        return $stmt->fetchAll();
+    }
+
     // Dipakai buat isi dropdown "wali kelas" pas tambah kelas (use case 10):
     // hanya guru yang belum jadi wali kelas manapun.
     public static function guruBelumJadiWali(): array

@@ -35,6 +35,22 @@ class AkumulasiPoin
         return $stmt->fetchAll();
     }
 
+    // Dipakai di halaman Detail Siswa: total poin SATU siswa di bulan tertentu
+    // (default bulan berjalan). Null kalau belum ada baris sama sekali buat siswa itu.
+    public static function bySiswa(int $siswaId, ?string $bulan = null): float
+    {
+        $bulan = $bulan ?? date('Y-m-01');
+
+        $db = Database::getConnection();
+        $stmt = $db->prepare(
+            'SELECT total_poin FROM akumulasi_poin WHERE siswa_id = :siswa_id AND bulan = :bulan LIMIT 1'
+        );
+        $stmt->execute(['siswa_id' => $siswaId, 'bulan' => $bulan]);
+        $row = $stmt->fetch();
+
+        return $row !== false ? (float) $row['total_poin'] : 0.0;
+    }
+
     // Dipanggil setelah Pelanggaran::create() - nambah poin ke bulan berjalan
     public static function tambahPoin(int $siswaId, float $poin): void
     {

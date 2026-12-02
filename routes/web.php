@@ -35,7 +35,9 @@ $router->put('/penebusan/{id}/verifikasi', [PenebusanController::class, 'verifik
 // ===== SISWA =====
 $router->get('/siswa', [SiswaController::class, 'pilihKelas']);
 $router->get('/kelas/{idKelas}/siswa', [SiswaController::class, 'indexByKelas']);
+$router->get('/kelas/{idKelas}/siswa/tambah', [SiswaController::class, 'create']);
 $router->get('/siswa/{id}', [SiswaController::class, 'show']);
+$router->get('/siswa/{id}/edit', [SiswaController::class, 'edit']);
 $router->get('/siswa/{id}/riwayat-pelanggaran', [PelanggaranController::class, 'riwayatSiswa']);
 $router->get('/siswa/{id}/riwayat-penebusan', [PenebusanController::class, 'riwayatSiswa']);
 $router->post('/siswa', [SiswaController::class, 'store']);

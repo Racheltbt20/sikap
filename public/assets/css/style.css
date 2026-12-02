@@ -58,6 +58,16 @@ html, body {
 .btn:hover { background: var(--maroon-dark); }
 .btn:focus-visible { outline: 2px solid var(--maroon); outline-offset: 2px; }
 
+/* Kalau .btn dipasang di <a> (bukan <button>), samakan tampilannya:
+   hilangkan underline & rata-kirinya link, bikin teksnya center kayak tombol beneran */
+a.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  text-align: center;
+}
+
 /* ===== Splash screen ===== */
 .splash {
   background: var(--maroon);
@@ -622,6 +632,7 @@ html, body {
 .tabs {
   display: flex;
   gap: 6px;
+  margin-top: 20px;
   margin-bottom: 16px;
   padding: 6px;
   border-radius: 10px;
@@ -896,6 +907,8 @@ button.menu-item {
 .btn--dark { background: #5C1515; }
 .btn--dark:hover { background: #4A1010; }
 .btn-row .btn { font-size: 14px; }
+
+.btn--edit { margin-top: 20px; }
 
 /* Area tombol tanpa garis & latar putih */
 .form__actions--plain {
