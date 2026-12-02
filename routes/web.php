@@ -29,6 +29,7 @@ $router->post('/pelanggaran', [PelanggaranController::class, 'store']);
 
 // ===== PENEBUSAN =====
 $router->get('/penebusan', [PenebusanController::class, 'index']);
+$router->get('/penebusan/catat', [PenebusanController::class, 'create']);
 $router->post('/penebusan', [PenebusanController::class, 'store']);
 $router->put('/penebusan/{id}/verifikasi', [PenebusanController::class, 'verifikasi']);
 

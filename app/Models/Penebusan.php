@@ -16,10 +16,12 @@ class Penebusan
         $total = (int) $db->query('SELECT COUNT(*) AS total FROM penebusan')->fetch()['total'];
 
         $stmt = $db->prepare(
-            "SELECT penebusan.*, siswa.nama AS nama_siswa, jenis_penebusan.nama_tugas, penebusan.poin AS poin_penebusan,
+            "SELECT penebusan.*, siswa.nama AS nama_siswa, kelas.nama_kelas,
+                    jenis_penebusan.nama_tugas, penebusan.poin AS poin_penebusan,
                     COALESCE(users.nama, '(Akun telah dihapus)') AS nama_pencatat
             FROM penebusan
             JOIN siswa ON siswa.id = penebusan.siswa_id
+            JOIN kelas ON kelas.id = siswa.kelas_id
             JOIN jenis_penebusan ON jenis_penebusan.id = penebusan.jenis_penebusan_id
             LEFT JOIN users ON users.id = penebusan.user_id
             ORDER BY penebusan.tanggal_awal DESC, penebusan.id DESC

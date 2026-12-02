@@ -10,6 +10,7 @@ use App\Models\Penebusan;
 use App\Models\JenisPenebusan;
 use App\Models\Siswa;
 use App\Models\AkumulasiPoin;
+use App\Models\Kelas;
 
 class PenebusanController
 {
@@ -17,6 +18,9 @@ class PenebusanController
     public function index(Request $request): void
     {
         Auth::requireRole(['kesiswaan', 'guru', 'kepala_sekolah']);
+
+        $flash = $_SESSION['flash'] ?? null;
+        unset($_SESSION['flash']);
 
         $page  = max(1, (int) $request->input('page', 1));
         $hasil = Penebusan::paginate($page, 20);
@@ -26,6 +30,7 @@ class PenebusanController
             'currentPage'     => $hasil['page'],
             'totalPages'      => $hasil['totalPages'],
             'totalData'       => $hasil['total'],
+            'pesan'           => $flash['message'] ?? null,
         ]);
     }
 
@@ -48,6 +53,40 @@ class PenebusanController
         ]);
     }
 
+    public function create(Request $request): void
+    {
+        Auth::requireRole(['kesiswaan']);
+
+        $errors = $_SESSION['errors'] ?? [];
+        $old    = $_SESSION['old'] ?? [];
+        unset($_SESSION['errors'], $_SESSION['old']);
+
+        $daftarKelas = array_map(fn($k) => ['id' => $k['id'], 'nama' => $k['nama_kelas']], Kelas::all());
+        $daftarSiswa = Siswa::all();
+        $daftarJenis = array_map(fn($j) => [
+            'id'   => $j['id'],
+            'nama' => $j['nama_tugas'],
+            'poin' => (float) $j['poin_penebusan'],
+        ], JenisPenebusan::all());
+
+        if (!empty($old['siswa_id'])) {
+            $siswaLama = Siswa::findById((int) $old['siswa_id']);
+            if ($siswaLama !== null) {
+                $old['kelas_id'] = $siswaLama['kelas_id'];
+            }
+        }
+
+        Response::view('penebusan/catat', [
+            'kelas'   => $daftarKelas,
+            'siswa'   => $daftarSiswa,
+            'jenis'   => $daftarJenis,
+            'errors'  => $errors,
+            'old'     => $old,
+            'action'  => '/penebusan',
+            'kembali' => $request->input('dari') === 'penebusan' ? '/penebusan' : '/beranda',
+        ]);
+    }
+
     // Use case (5): catat penebusan poin, HANYA Bidang Kesiswaan
     public function store(Request $request): void
     {
@@ -55,27 +94,36 @@ class PenebusanController
 
         $siswaId          = (int) $request->input('siswa_id');
         $jenisPenebusanId = (int) $request->input('jenis_penebusan_id');
-        $tanggalAwal      = trim((string) $request->input('tanggal_awal', ''));
 
-        if ($siswaId <= 0 || $jenisPenebusanId <= 0 || $tanggalAwal === '') {
-            Response::withMessage('/penebusan', 'error', 'Semua field wajib diisi.');
+        $errors = [];
+
+        if ($siswaId <= 0) {
+            $errors['siswa_id'] = 'Nama siswa wajib dipilih.';
+        }
+        if ($jenisPenebusanId <= 0) {
+            $errors['jenis_penebusan_id'] = 'Tugas penebusan wajib dipilih.';
+        }
+
+        $siswa = $siswaId > 0 ? Siswa::findById($siswaId) : null;
+        if ($siswaId > 0 && $siswa === null) {
+            $errors['siswa_id'] = 'Data siswa tidak ditemukan.';
+        }
+
+        $jenisPenebusan = $jenisPenebusanId > 0 ? JenisPenebusan::findById($jenisPenebusanId) : null;
+        if ($jenisPenebusanId > 0 && $jenisPenebusan === null) {
+            $errors['jenis_penebusan_id'] = 'Tugas penebusan tidak ditemukan.';
+        }
+
+        if (!empty($errors)) {
+            $_SESSION['errors'] = $errors;
+            $_SESSION['old']    = ['siswa_id' => $siswaId ?: null, 'jenis_penebusan_id' => $jenisPenebusanId ?: null];
+            Response::redirect('/penebusan/catat');
             return;
         }
 
-        $siswa = Siswa::findById($siswaId);
-        if ($siswa === null) {
-            Response::withMessage('/penebusan', 'error', 'Data siswa tidak ditemukan.');
-            return;
-        }
+        // Tanggal otomatis hari ini, sama seperti pola di Catat Pelanggaran
+        $tanggalAwal = date('Y-m-d');
 
-        $jenisPenebusan = JenisPenebusan::findById($jenisPenebusanId);
-        if ($jenisPenebusan === null) {
-            Response::withMessage('/penebusan', 'error', 'Jenis penebusan tidak ditemukan.');
-            return;
-        }
-
-        // Sesuai use case (5): status awal selalu 'pending', poin BELUM dikurangi
-        // di tahap ini - pengurangan poin baru terjadi pas diverifikasi 'selesai' (use case 6)
         Penebusan::create($siswaId, (int) Auth::id(), $jenisPenebusanId, (float) $jenisPenebusan['poin_penebusan'], $tanggalAwal);
 
         Response::withMessage('/penebusan', 'success', 'Penebusan berhasil dicatat, menunggu verifikasi.');
