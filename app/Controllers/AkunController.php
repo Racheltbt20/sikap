@@ -14,8 +14,12 @@ class AkunController
     {
         Auth::requireRole(['kesiswaan']);
 
+        $flash = $_SESSION['flash'] ?? null;
+        unset($_SESSION['flash']);
+
         Response::view('akun/index', [
             'daftarAkun' => User::all(),
+            'pesan'      => $flash['message'] ?? null,
         ]);
     }
 

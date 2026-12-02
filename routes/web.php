@@ -66,7 +66,9 @@ $router->delete('/jenis-pelanggaran/{id}', [JenisPelanggaranController::class, '
 
 // ===== JENIS PENEBUSAN =====
 $router->get('/jenis-penebusan', [JenisPenebusanController::class, 'index']);
+$router->get('/jenis-penebusan/tambah', [JenisPenebusanController::class, 'create']);
 $router->post('/jenis-penebusan', [JenisPenebusanController::class, 'store']);
+$router->get('/jenis-penebusan/{id}/edit', [JenisPenebusanController::class, 'edit']);
 $router->put('/jenis-penebusan/{id}', [JenisPenebusanController::class, 'update']);
 
 // ===== AKUMULASI POIN =====

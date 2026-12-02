@@ -60,6 +60,12 @@ include __DIR__ . '/../partials/head.php';
     <?php endif; ?>
   </main>
 
+  <?php if ($pesan): ?>
+  <div class="toast-wrap toast-wrap--above-fab">
+    <p class="toast" id="toast" role="status"><?= e($pesan) ?></p>
+  </div>
+  <?php endif; ?>
+
   <div class="fab-wrap">
     <a class="fab" href="/pelanggaran/catat" aria-label="Catat pelanggaran baru">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
@@ -71,5 +77,15 @@ include __DIR__ . '/../partials/head.php';
 </div>
 
 <?php include __DIR__ . '/../partials/search_script.php'; ?>
+
+<?php if ($pesan): ?>
+<script>
+  setTimeout(function () {
+    var t = document.getElementById('toast');
+    if (t) t.parentNode.remove();
+  }, 3000);
+</script>
+<?php endif; ?>
+
 </body>
 </html>

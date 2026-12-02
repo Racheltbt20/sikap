@@ -41,6 +41,12 @@ include __DIR__ . '/../partials/head.php';
       </p>
     </main>
 
+    <?php if ($pesan): ?>
+    <div class="toast-wrap toast-wrap--above-fab">
+      <p class="toast" id="toast" role="status"><?= e($pesan) ?></p>
+    </div>
+    <?php endif; ?>
+
     <!-- Tombol tambah akun -->
     <div class="fab-wrap">
       <a class="fab" href="/akun/tambah" aria-label="Tambah akun">
@@ -95,5 +101,14 @@ include __DIR__ . '/../partials/head.php';
     backdrop.addEventListener('click', tutup);
     document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !sheet.hidden) tutup(); });
   </script>
+  
+  <?php if ($pesan): ?>
+  <script>
+    setTimeout(function () {
+      var t = document.getElementById('toast');
+      if (t) t.parentNode.remove();
+    }, 3000);
+  </script>
+<?php endif; ?>
 </body>
 </html>

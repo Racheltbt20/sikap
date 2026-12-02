@@ -1025,3 +1025,99 @@ button.menu-item {
   font-size: 12px;
   color: var(--muted);
 }
+
+/* ===== Form edit (Edit Data Siswa) ===== */
+.form--edit .form__body { padding: 20px; }
+.form--edit .field__label { font-size: 14px; }
+.form--edit .field__input { font-size: 15px; }
+.form--edit .field__select { height: 46px; font-size: 15px; }
+
+/* ===== Teks bantuan di bawah kolom ===== */
+.field__hint {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ===== Halaman penuh (tombol Simpan turun ke bawah layar) ===== */
+.page--full {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Ruang bawah agar item terakhir tidak tertutup FAB (halaman tanpa navigasi) */
+.page__body--fab { padding-bottom: 110px; }
+
+/* FAB di halaman tanpa navigasi bawah */
+.fab-wrap--no-nav { bottom: 28px; }
+
+/* ===== Kelola Jenis Pelanggaran ===== */
+.jenis-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--heading);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;   /* matikan menu tekan lama bawaan iOS */
+  -webkit-tap-highlight-color: transparent;
+  transition: background .15s;
+}
+
+.jenis-card:focus-visible { outline: 2px solid var(--maroon); outline-offset: 2px; }
+
+.jenis-card__nama { min-width: 0; }
+
+.jenis-card__poin {
+  flex: none;
+  font-weight: 700;
+  color: var(--maroon);
+  white-space: nowrap;
+}
+
+/* Kartu yang dipilih untuk dihapus */
+.jenis-card.is-selected {
+  background: var(--success);
+  border-color: var(--success);
+}
+
+/* Teks tebal di dalam sheet */
+.sheet__strong { font-weight: 700; color: var(--heading); }
+
+/* ===== Kelola Jenis Penebusan ===== */
+.jenis-card__poin--ok { color: var(--success); }
+
+/* Saat kartu dipilih (latar hijau), poin hijau diganti putih agar tetap terbaca */
+.jenis-card.is-selected .jenis-card__poin--ok { color: var(--white); }
+
+/* ===== Kolom tetap / tidak bisa diubah (contoh: Kelas di Tambah Siswa) ===== */
+.field__static {
+  display: flex;
+  align-items: center;
+  height: 46px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: #F0D5B6;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--heading);
+}
+
+/* ===== Toast di halaman tanpa navigasi bawah (contoh: login setelah logout) ===== */
+.toast-wrap--no-nav { bottom: 28px; }
+
+.toast-wrap--no-nav.toast-wrap--above-fab { bottom: 104px; }
+
+/* ===== Aksi cepat dengan satu kartu (Kepala Sekolah) ===== */
+.quick--single { grid-template-columns: 1fr; }
+
+/* Kolom poin berwarna hijau (penebusan) */
+.poin-box--ok.is-filled { color: var(--success); }

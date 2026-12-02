@@ -19,6 +19,9 @@ class PelanggaranController
     {
         Auth::requireRole(['kesiswaan', 'guru', 'kepala_sekolah']);
 
+        $flash = $_SESSION['flash'] ?? null;
+        unset($_SESSION['flash']);
+
         $page = max(1, (int) $request->input('page', 1));
 
         $hasil = Pelanggaran::paginate($page, 20);
@@ -28,6 +31,7 @@ class PelanggaranController
             'currentPage'       => $hasil['page'],
             'totalPages'        => $hasil['totalPages'],
             'totalData'         => $hasil['total'],
+            'pesan'             => $flash['message'] ?? null,
         ]);
     }
 

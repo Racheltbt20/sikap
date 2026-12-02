@@ -1,0 +1,54 @@
+<?php
+// app/Views/jenis-penebusan/edit.php
+// Dikirim controller: $penebusan = ['id','nama','poin'], $errors (opsional, kalau validasi gagal)
+$errors = $errors ?? [];
+
+$err = fn($k) => isset($errors[$k]) ? ' has-error' : '';
+
+$title = 'Edit Jenis Penebusan';
+include __DIR__ . '/../partials/head.php';
+?>
+<div class="app">
+  <div class="page page--full">
+
+    <header class="pagebar">
+      <a href="/jenis-penebusan" class="pagebar__back" aria-label="Kembali">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      </a>
+      <h1 class="pagebar__title">Edit Jenis Penebusan</h1>
+    </header>
+
+    <form class="form form--edit" method="post" action="/jenis-penebusan/<?= (int) $penebusan['id'] ?>">
+      <?= \App\Core\Csrf::field() ?>
+      <input type="hidden" name="_method" value="PUT">
+      <div class="form__body">
+
+        <div class="field<?= $err('nama') ?>">
+          <label class="field__label" for="nama">Nama Penebusan</label>
+          <div class="field__control">
+            <input class="field__input" type="text" id="nama" name="nama"
+                   value="<?= e($penebusan['nama'] ?? '') ?>" required>
+          </div>
+          <p class="field__error"><?= e($errors['nama'] ?? '') ?></p>
+        </div>
+
+        <div class="field<?= $err('poin') ?>">
+          <label class="field__label" for="poin">Poin</label>
+          <div class="field__control">
+            <input class="field__input" type="number" id="poin" name="poin"
+                   min="1" step="1" inputmode="numeric"
+                   value="<?= e($penebusan['poin'] ?? '') ?>" required>
+          </div>
+          <p class="field__error"><?= e($errors['poin'] ?? '') ?></p>
+        </div>
+
+      </div>
+
+      <div class="form__actions form__actions--plain">
+        <button type="submit" class="btn">Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
+</body>
+</html>
