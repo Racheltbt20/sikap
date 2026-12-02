@@ -61,6 +61,8 @@ $router->delete('/akun/{id}', [AkunController::class, 'destroy']);
 
 // ===== JENIS PELANGGARAN =====
 $router->get('/jenis-pelanggaran', [JenisPelanggaranController::class, 'index']);
+$router->get('/jenis-pelanggaran/tambah', [JenisPelanggaranController::class, 'create']);        // baru
+$router->get('/jenis-pelanggaran/{id}/edit', [JenisPelanggaranController::class, 'edit']);        // baru
 $router->get('/jenis-pelanggaran/{id}/cek-penggunaan', [JenisPelanggaranController::class, 'cekPenggunaan']);
 $router->post('/jenis-pelanggaran', [JenisPelanggaranController::class, 'store']);
 $router->put('/jenis-pelanggaran/{id}', [JenisPelanggaranController::class, 'update']);

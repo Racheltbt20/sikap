@@ -964,6 +964,23 @@ button.menu-item {
 .icon-btn:hover { background: #F3F4F6; }
 .icon-btn:focus-visible { outline: 2px solid var(--maroon); }
 
+.jenis-card--row { padding: 10px 8px 10px 16px; }
+
+.jenis-card__hapus {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--heading);
+  cursor: pointer;
+}
+.jenis-card__hapus:hover { background: #F3F4F6; }
+.jenis-card__hapus:focus-visible { outline: 2px solid var(--maroon); }
+
 /* ===== Halaman Akumulasi Poin ===== */
 .field__input[type="date"] { min-height: 46px; }
 
@@ -1095,6 +1112,18 @@ button.menu-item {
   color: var(--maroon);
   white-space: nowrap;
 }
+
+.jenis-card__link {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+.jenis-card__link:focus-visible { outline: 2px solid var(--maroon); outline-offset: 2px; }
 
 /* Kartu yang dipilih untuk dihapus */
 .jenis-card.is-selected {
