@@ -16,19 +16,17 @@ class Pelanggaran
         $total = (int) $db->query('SELECT COUNT(*) AS total FROM pelanggaran')->fetch()['total'];
 
         $stmt = $db->prepare(
-            "SELECT pelanggaran.*, siswa.nama AS nama_siswa, jenis_pelanggaran.nama_pelanggaran,
-                    pelanggaran.poin AS poin_pelanggaran,
+            "SELECT pelanggaran.*, siswa.nama AS nama_siswa, kelas.nama_kelas,
+                    jenis_pelanggaran.nama_pelanggaran, pelanggaran.poin AS poin_pelanggaran,
                     COALESCE(users.nama, '(Akun telah dihapus)') AS nama_pencatat
             FROM pelanggaran
             JOIN siswa ON siswa.id = pelanggaran.siswa_id
+            JOIN kelas ON kelas.id = siswa.kelas_id
             JOIN jenis_pelanggaran ON jenis_pelanggaran.id = pelanggaran.jenis_pelanggaran_id
             LEFT JOIN users ON users.id = pelanggaran.user_id
             ORDER BY pelanggaran.tanggal DESC, pelanggaran.id DESC
             LIMIT :limit OFFSET :offset"
         );
-        // LIMIT/OFFSET harus di-bind manual sebagai integer (bukan lewat execute() biasa),
-        // soalnya PDO defaultnya nge-treat semua parameter execute() sebagai string,
-        // dan MySQL nolak LIMIT/OFFSET yang bukan integer literal.
         $stmt->bindValue(':limit', $perPage, PDO::PARAM_INT);
         $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
         $stmt->execute();
@@ -82,11 +80,12 @@ class Pelanggaran
     {
         $db = Database::getConnection();
         $stmt = $db->prepare(
-            "SELECT pelanggaran.*, siswa.nama AS nama_siswa, jenis_pelanggaran.nama_pelanggaran,
-                    pelanggaran.poin AS poin_pelanggaran,
+            "SELECT pelanggaran.*, siswa.nama AS nama_siswa, kelas.nama_kelas,
+                    jenis_pelanggaran.nama_pelanggaran, pelanggaran.poin AS poin_pelanggaran,
                     COALESCE(users.nama, '(Akun telah dihapus)') AS nama_pencatat
             FROM pelanggaran
             JOIN siswa ON siswa.id = pelanggaran.siswa_id
+            JOIN kelas ON kelas.id = siswa.kelas_id
             JOIN jenis_pelanggaran ON jenis_pelanggaran.id = pelanggaran.jenis_pelanggaran_id
             LEFT JOIN users ON users.id = pelanggaran.user_id
             ORDER BY pelanggaran.tanggal DESC, pelanggaran.id DESC

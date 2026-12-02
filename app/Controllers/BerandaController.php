@@ -14,10 +14,34 @@ class BerandaController
     {
         Auth::requireRole(['kesiswaan', 'guru', 'kepala_sekolah']);
 
+        $role = Auth::role();
+
+        $user = [
+            'nama' => $_SESSION['user_nama'],
+            'role' => $this->labelRole($role),
+        ];
+
         $pelanggaranTerbaru = Pelanggaran::terbaru(5);
 
-        Response::view('beranda/index', [
-            'pelanggaranTerbaru' => $pelanggaranTerbaru,
+        $viewPerRole = [
+            'kesiswaan'      => 'beranda/kesiswaan',
+            'guru'           => 'beranda/guru',
+            'kepala_sekolah' => 'beranda/kepala-sekolah',
+        ];
+
+        Response::view($viewPerRole[$role], [
+            'user'        => $user,
+            'pelanggaran' => $pelanggaranTerbaru,
         ]);
+    }
+
+    private function labelRole(string $role): string
+    {
+        return match ($role) {
+            'kesiswaan'      => 'Kesiswaan',
+            'guru'           => 'Guru',
+            'kepala_sekolah' => 'Kepala Sekolah',
+            default          => $role,
+        };
     }
 }

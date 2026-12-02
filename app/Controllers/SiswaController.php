@@ -31,6 +31,17 @@ class SiswaController
         ]);
     }
 
+    public function pilihKelas(Request $request): void
+    {
+        Auth::requireRole(['kesiswaan', 'guru']);
+
+        $daftarKelas = Kelas::all();
+
+        Response::view('siswa/pilih-kelas', [
+            'daftarKelas' => $daftarKelas,
+        ]);
+    }
+
     public function show(Request $request, string $id): void
     {
         Auth::requireRole(['kesiswaan', 'guru', 'kepala_sekolah']);

@@ -11,6 +11,7 @@ use App\Controllers\AkunController;
 use App\Controllers\JenisPelanggaranController;
 use App\Controllers\JenisPenebusanController;
 use App\Controllers\AkumulasiPoinController;
+use App\Controllers\LainnyaController;
 
 // ===== AUTH =====
 $router->get('/login', [AuthController::class, 'showLoginForm']);
@@ -22,6 +23,7 @@ $router->get('/beranda', [BerandaController::class, 'index']);
 
 // ===== PELANGGARAN =====
 $router->get('/pelanggaran', [PelanggaranController::class, 'index']);
+$router->get('/pelanggaran/catat', [PelanggaranController::class, 'create']);
 $router->get('/pelanggaran/{id}', [PelanggaranController::class, 'show']);
 $router->post('/pelanggaran', [PelanggaranController::class, 'store']);
 
@@ -31,6 +33,7 @@ $router->post('/penebusan', [PenebusanController::class, 'store']);
 $router->put('/penebusan/{id}/verifikasi', [PenebusanController::class, 'verifikasi']);
 
 // ===== SISWA =====
+$router->get('/siswa', [SiswaController::class, 'pilihKelas']);
 $router->get('/kelas/{idKelas}/siswa', [SiswaController::class, 'indexByKelas']);
 $router->get('/siswa/{id}', [SiswaController::class, 'show']);
 $router->get('/siswa/{id}/riwayat-pelanggaran', [PelanggaranController::class, 'riwayatSiswa']);
@@ -65,3 +68,6 @@ $router->put('/jenis-penebusan/{id}', [JenisPenebusanController::class, 'update'
 // ===== AKUMULASI POIN =====
 $router->get('/akumulasi-poin', [AkumulasiPoinController::class, 'index']);
 $router->get('/akumulasi-poin/export', [AkumulasiPoinController::class, 'export']);
+
+// ===== LAINNYA =====
+$router->get('/lainnya', [LainnyaController::class, 'index']);

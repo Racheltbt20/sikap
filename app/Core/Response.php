@@ -15,6 +15,11 @@ class Response
     public static function view(string $viewPath, array $data = []): void
     {
         extract($data);
+
+        // Helper global (e(), tgl_indo(), dst) tersedia otomatis di semua View,
+        // nggak perlu di-require manual satu-satu di tiap file View.
+        require_once __DIR__ . '/../Views/helpers.php';
+
         $fullPath = __DIR__ . '/../Views/' . $viewPath . '.php';
 
         if (!file_exists($fullPath)) {

@@ -1,0 +1,55 @@
+<?php
+// app/Views/helpers.php
+// Kumpulan helper kecil buat dipakai di SEMUA View.
+// Di-require sekali secara otomatis oleh Response::view(), jadi View manapun
+// nggak perlu require manual dan nggak akan saling tabrakan deklarasi fungsi.
+
+if (!function_exists('e')) {
+    // Escape output ke HTML, dipakai buat semua data dinamis yang ditampilkan di View
+    function e($teks): string
+    {
+        return htmlspecialchars((string) $teks, ENT_QUOTES, 'UTF-8');
+    }
+}
+
+if (!function_exists('tgl_indo')) {
+    // Ubah format tanggal dari database (YYYY-MM-DD) jadi format Indonesia singkat (D Mon YYYY)
+    function tgl_indo(string $tgl): string
+    {
+        $bulan = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+        [$y, $m, $d] = explode('-', $tgl);
+        return (int) $d . ' ' . $bulan[(int) $m] . ' ' . $y;
+    }
+}
+
+if (!function_exists('pagination_pages')) {
+    // Hasilin daftar nomor halaman buat ditampilin, dengan "..." di bagian yang dilompatin.
+    // Selalu nampilin halaman pertama, halaman terakhir, dan beberapa di sekitar halaman aktif.
+    function pagination_pages(int $current, int $total): array
+    {
+        if ($total <= 1) {
+            return [1];
+        }
+
+        $delta = 1;
+        $range = [];
+
+        for ($i = 1; $i <= $total; $i++) {
+            if ($i === 1 || $i === $total || ($i >= $current - $delta && $i <= $current + $delta)) {
+                $range[] = $i;
+            }
+        }
+
+        $result = [];
+        $prev = null;
+        foreach ($range as $page) {
+            if ($prev !== null && $page - $prev > 1) {
+                $result[] = '...';
+            }
+            $result[] = $page;
+            $prev = $page;
+        }
+
+        return $result;
+    }
+}

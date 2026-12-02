@@ -7,6 +7,13 @@ use App\Core\Database;
 
 class Siswa
 {
+    public static function all(): array
+    {
+        $db = Database::getConnection();
+        $stmt = $db->query('SELECT id, nama, kelas_id FROM siswa ORDER BY nama ASC');
+        return $stmt->fetchAll();
+    }
+    
     public static function byKelas(int $kelasId): array
     {
         $db = Database::getConnection();
