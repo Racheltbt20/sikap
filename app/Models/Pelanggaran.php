@@ -100,11 +100,13 @@ class Pelanggaran
     {
         $db = Database::getConnection();
         $stmt = $db->prepare(
-            "SELECT pelanggaran.*, siswa.nama AS nama_siswa, jenis_pelanggaran.nama_pelanggaran,
-                    pelanggaran.poin AS poin_pelanggaran, jenis_pelanggaran.nama_kategori,
+            "SELECT pelanggaran.*, siswa.nama AS nama_siswa, kelas.nama_kelas,
+                    jenis_pelanggaran.nama_pelanggaran, pelanggaran.poin AS poin_pelanggaran,
+                    jenis_pelanggaran.nama_kategori,
                     COALESCE(users.nama, '(Akun telah dihapus)') AS nama_pencatat
             FROM pelanggaran
             JOIN siswa ON siswa.id = pelanggaran.siswa_id
+            JOIN kelas ON kelas.id = siswa.kelas_id
             JOIN jenis_pelanggaran ON jenis_pelanggaran.id = pelanggaran.jenis_pelanggaran_id
             LEFT JOIN users ON users.id = pelanggaran.user_id
             WHERE pelanggaran.id = :id LIMIT 1"
