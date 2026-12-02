@@ -871,6 +871,8 @@ button.menu-item {
   z-index: 9;
 }
 
+.toast-wrap--above-fab { bottom: 164px; }
+
 .toast {
   margin: 0;
   padding: 14px 16px;

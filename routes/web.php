@@ -44,7 +44,9 @@ $router->delete('/siswa/{id}', [SiswaController::class, 'destroy']);
 
 // ===== KELAS =====
 $router->get('/kelas', [KelasController::class, 'index']);
+$router->get('/kelas/tambah', [KelasController::class, 'create']);
 $router->post('/kelas', [KelasController::class, 'store']);
+$router->get('/kelas/{id}/edit', [KelasController::class, 'edit']);
 $router->put('/kelas/{id}', [KelasController::class, 'update']);
 
 // ===== AKUN & PERAN PENGGUNA =====

@@ -40,10 +40,10 @@ class Kelas
         $db = Database::getConnection();
         $stmt = $db->query(
             "SELECT id, nama FROM users
-             WHERE role = 'guru' AND id NOT IN (
-                 SELECT wali_kelas_id FROM kelas WHERE wali_kelas_id IS NOT NULL
-             )
-             ORDER BY nama ASC"
+            WHERE role IN ('guru', 'kesiswaan') AND id NOT IN (
+                SELECT wali_kelas_id FROM kelas WHERE wali_kelas_id IS NOT NULL
+            )
+            ORDER BY nama ASC"
         );
         return $stmt->fetchAll();
     }
