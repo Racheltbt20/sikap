@@ -10,6 +10,7 @@ use App\Models\Penebusan;
 use App\Models\JenisPenebusan;
 use App\Models\Siswa;
 use App\Models\Kelas;
+use App\Models\AkumulasiPoin;
 
 class PenebusanController
 {
@@ -61,7 +62,11 @@ class PenebusanController
         unset($_SESSION['errors'], $_SESSION['old']);
 
         $daftarKelas = array_map(fn($k) => ['id' => $k['id'], 'nama' => $k['nama_kelas']], Kelas::all());
-        $daftarSiswa = Siswa::all();
+        $poinSemuaSiswa = AkumulasiPoin::semuaSiswa();
+        $daftarSiswa    = array_map(function ($s) use ($poinSemuaSiswa) {
+            $s['poin_tersedia'] = $poinSemuaSiswa[(int) $s['id']] ?? 0.0;
+            return $s;
+        }, Siswa::all());
         $daftarJenis = array_map(fn($j) => [
             'id'   => $j['id'],
             'nama' => $j['nama_tugas'],
@@ -113,6 +118,15 @@ class PenebusanController
             $errors['jenis_penebusan_id'] = 'Tugas penebusan tidak ditemukan.';
         }
 
+        // Cegah "nabung" poin penebusan: tugas yang dipilih nggak boleh lebih besar
+        // dari poin siswa yang beneran tersedia saat ini.
+        if ($siswa !== null && $jenisPenebusan !== null) {
+            $poinTersedia = AkumulasiPoin::bySiswa($siswaId);
+            if ((float) $jenisPenebusan['poin_penebusan'] > $poinTersedia) {
+                $errors['jenis_penebusan_id'] = 'Poin siswa tidak cukup untuk tugas penebusan ini.';
+            }
+        }
+
         if (!empty($errors)) {
             $_SESSION['errors'] = $errors;
             $_SESSION['old']    = ['siswa_id' => $siswaId ?: null, 'jenis_penebusan_id' => $jenisPenebusanId ?: null];
@@ -152,6 +166,19 @@ class PenebusanController
         if (!in_array($keputusan, ['selesai', 'ditolak'], true)) {
             Response::withMessage('/penebusan', 'error', 'Keputusan verifikasi tidak valid.');
             return;
+        }
+
+        if ($keputusan === 'selesai') {
+            // Cek ULANG di sini, bukan cuma waktu dicatat dulu - antara dicatat (pending)
+            // dan diverifikasi, poin siswa bisa berubah (pelanggaran baru, atau penebusan
+            // lain buat siswa yang sama udah lebih dulu disetujui). Ini satu-satunya
+            // titik yang beneran menentukan poin akhirnya berkurang, jadi di sinilah
+            // dicegah supaya poin siswa nggak pernah jadi minus.
+            $poinTersedia = AkumulasiPoin::bySiswa((int) $penebusan['siswa_id']);
+            if ((float) $penebusan['poin_penebusan'] > $poinTersedia) {
+                Response::withMessage('/penebusan', 'error', "Poin siswa tidak cukup untuk menyelesaikan penebusan ini (sisa poin saat ini: {$poinTersedia}).");
+                return;
+            }
         }
 
         Penebusan::updateStatus((int) $id, $keputusan);

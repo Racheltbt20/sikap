@@ -23,4 +23,28 @@ class AkumulasiPoin
 
         return max(0.0, $totalPelanggaran - $totalPenebusan);
     }
+
+    // Poin tersedia SEMUA siswa sekaligus (satu query), dipakai di form Catat Penebusan
+    // buat nyaring tugas penebusan mana yang masih boleh dipilih per siswa.
+    public static function semuaSiswa(): array
+    {
+        $db = Database::getConnection();
+        $stmt = $db->query(
+            "SELECT siswa.id,
+                    COALESCE(pel.total, 0) - COALESCE(pen.total, 0) AS poin
+             FROM siswa
+             LEFT JOIN (
+                 SELECT siswa_id, SUM(poin) AS total FROM pelanggaran GROUP BY siswa_id
+             ) pel ON pel.siswa_id = siswa.id
+             LEFT JOIN (
+                 SELECT siswa_id, SUM(poin) AS total FROM penebusan WHERE status = 'selesai' GROUP BY siswa_id
+             ) pen ON pen.siswa_id = siswa.id"
+        );
+
+        $hasil = [];
+        foreach ($stmt->fetchAll() as $row) {
+            $hasil[(int) $row['id']] = max(0.0, (float) $row['poin']);
+        }
+        return $hasil;
+    }
 }

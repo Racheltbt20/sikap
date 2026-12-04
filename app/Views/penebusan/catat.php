@@ -53,9 +53,6 @@ include __DIR__ . '/../partials/head.php';
             <label class="field__label" for="jenis_id">Tugas Penebusan</label>
             <select class="field__select" id="jenis_id" name="jenis_penebusan_id" required>
               <option value="">Pilih tugas penebusan</option>
-              <?php foreach ($jenis as $j): ?>
-                <option value="<?= e($j['id']) ?>"<?= $sel('jenis_penebusan_id', $j['id']) ?>><?= e($j['nama']) ?></option>
-              <?php endforeach; ?>
             </select>
             <p class="field__error" id="err-jenis_id"><?= e($errors['jenis_penebusan_id'] ?? '') ?></p>
           </div>
@@ -86,10 +83,26 @@ include __DIR__ . '/../partials/head.php';
       select.value = terpilih ? String(terpilih) : '';
     }
 
+    // Poin siswa yang terpilih sekarang, buat nyaring tugas mana yang boleh dipilih
+    // (lihat diskusi soal "nabung poin penebusan" - nggak boleh ada tugas yang
+    // poinnya lebih besar dari poin yang beneran tersedia)
+    function poinSiswaTerpilih() {
+      const s = DATA.siswa.find(x => String(x.id) === siswa.value);
+      return s ? Number(s.poin_tersedia) : 0;
+    }
+
     function tampilkanPoin() {
       const j = DATA.jenis.find(x => String(x.id) === jenis.value);
       poin.value = j ? '-' + j.poin : '';
       poin.classList.toggle('is-filled', !!j);
+    }
+
+    // Isi ulang dropdown tugas penebusan, HANYA yang poinnya <= poin siswa terpilih
+    function filterJenis(terpilih) {
+      const tersedia = poinSiswaTerpilih();
+      const valid = DATA.jenis.filter(j => Number(j.poin) <= tersedia);
+      isi(jenis, valid, 'Pilih tugas penebusan', terpilih);
+      tampilkanPoin();
     }
 
     function setError(id, pesan) {
@@ -101,14 +114,19 @@ include __DIR__ . '/../partials/head.php';
 
     kelas.addEventListener('change', () => {
       isi(siswa, DATA.siswa.filter(s => String(s.kelas_id) === kelas.value), 'Pilih nama siswa');
+      filterJenis();
       setError('kelas_id', ''); setError('siswa_id', '');
     });
-    siswa.addEventListener('change', () => setError('siswa_id', ''));
+
+    siswa.addEventListener('change', () => {
+      filterJenis();
+      setError('siswa_id', '');
+    });
 
     jenis.addEventListener('change', () => { tampilkanPoin(); setError('jenis_id', ''); });
 
     isi(siswa, DATA.siswa.filter(s => String(s.kelas_id) === kelas.value), 'Pilih nama siswa', DATA.old.siswa_id);
-    tampilkanPoin();
+    filterJenis(DATA.old.jenis_penebusan_id);
 
     $('formPenebusan').addEventListener('submit', (ev) => {
       const aturan = [
