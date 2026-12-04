@@ -20,6 +20,7 @@ class LainnyaController
         $viewPerRole = [
             'kesiswaan' => 'lainnya/kesiswaan',
             'guru'      => 'lainnya/guru',
+            'kepala_sekolah' => 'lainnya/kepala-sekolah',
         ];
 
         if (!isset($viewPerRole[$role])) {

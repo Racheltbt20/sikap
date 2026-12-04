@@ -19,7 +19,7 @@ class SiswaController
     // setelah salah satu kelas dipilih, indexByKelas() di bawah yang jalan.
     public function pilihKelas(Request $request): void
     {
-        Auth::requireRole(['kesiswaan', 'guru']);
+        Auth::requireRole(['kesiswaan', 'guru', 'kepala_sekolah']);
 
         $flash = $_SESSION['flash'] ?? null;
         unset($_SESSION['flash']);

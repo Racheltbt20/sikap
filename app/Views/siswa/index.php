@@ -10,6 +10,7 @@ $title = 'Siswa';
 $kelas  = $kelas ?? ['id' => 0, 'nama' => ''];
 $daftar = $daftar ?? [];
 $role   = label_role(\App\Core\Auth::role() ?? '');
+$bisaEdit = in_array($role, ['Kesiswaan', 'Guru'], true);
 
 include __DIR__ . '/../partials/head.php';
 ?>
@@ -36,10 +37,12 @@ include __DIR__ . '/../partials/head.php';
               <p class="nav-card__sub">No. Absen : <?= sprintf('%02d', (int) $s['absen']) ?></p>
             </div>
           </a>
-          <button type="button" class="icon-btn" aria-label="Hapus <?= e($s['nama']) ?>"
-                  data-hapus data-id="<?= e($s['id']) ?>" data-nama="<?= e($s['nama']) ?>">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-          </button>
+          <?php if ($bisaEdit): ?>
+            <button type="button" class="icon-btn" aria-label="Hapus <?= e($s['nama']) ?>"
+                    data-hapus data-id="<?= e($s['id']) ?>" data-nama="<?= e($s['nama']) ?>">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          <?php endif; ?>
         </div>
       </li>
       <?php endforeach; ?>
@@ -50,6 +53,7 @@ include __DIR__ . '/../partials/head.php';
     </p>
   </main>
 
+  <?php if ($bisaEdit): ?>
   <!-- Tombol tambah siswa -->
   <div class="fab-wrap">
     <a class="fab" href="/kelas/<?= urlencode((string) $kelas['id']) ?>/siswa/tambah" aria-label="Tambah siswa">
@@ -77,12 +81,35 @@ include __DIR__ . '/../partials/head.php';
       <button type="submit" class="btn btn--maroon">Hapus</button>
     </div>
   </form>
+  <?php endif; ?>
+
+  <!-- Bottom sheet konfirmasi hapus -->
+  <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+  <form class="sheet" id="sheet" method="post" action="/siswa"
+        role="dialog" aria-modal="true" aria-labelledby="sheetJudul" hidden>
+    <?= \App\Core\Csrf::field() ?>
+    <input type="hidden" name="_method" value="DELETE">
+    <input type="hidden" name="kelas_id" value="<?= e($kelas['id']) ?>">
+    <div class="sheet__handle sheet__handle--maroon"></div>
+
+    <h2 class="sheet__title" id="sheetJudul">Hapus Data Siswa?</h2>
+    <p class="sheet__text">
+      Data <b id="sheetNama"></b> beserta seluruh riwayat pelanggaran dan penebusannya akan dihapus secara permanen dan tidak dapat dikembalikan.
+    </p>
+    <p class="sheet__warn">Disarankan untuk melakukan ekspor data terlebih dahulu sebelum menghapus.</p>
+
+    <div class="btn-row">
+      <button type="button" class="btn btn--outline" id="btnBatal">Batal</button>
+      <button type="submit" class="btn btn--maroon">Hapus</button>
+    </div>
+  </form>
 
   <?php $active = ($role === 'Kesiswaan') ? 'lainnya' : 'beranda';
   include __DIR__ . '/../partials/bottom_nav.php'; ?>
 </div>
 
 <?php include __DIR__ . '/../partials/search_script.php'; ?>
+<?php if ($bisaEdit): ?>
 <script>
 (function () {
   var sheet = document.getElementById('sheet');
@@ -108,6 +135,7 @@ include __DIR__ . '/../partials/head.php';
   });
 })();
 </script>
+<?php endif; ?>
 <?php $toastClass = 'toast-wrap--above-fab'; // halaman ini ada bottom-nav + FAB
 include __DIR__ . '/../partials/toast.php'; ?>
 </body>
