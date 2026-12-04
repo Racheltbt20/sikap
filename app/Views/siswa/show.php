@@ -40,7 +40,7 @@ include __DIR__ . '/../partials/head.php';
         <div class="info-row"><dt>Nama</dt><dd><?= e($siswa['nama']) ?></dd></div>
         <div class="info-row"><dt>Kelas</dt><dd><?= e($siswa['kelas']) ?></dd></div>
         <div class="info-row"><dt>No. Absen</dt><dd><?= (int) $siswa['absen'] ?></dd></div>
-        <div class="info-row"><dt>Total Poin Bulan Ini</dt><dd class="info-row__danger"><?= (int) $siswa['total_poin'] ?> poin</dd></div>
+        <div class="info-row"><dt>Total Poin</dt><dd class="info-row__danger"><?= (int) $siswa['total_poin'] ?> poin</dd></div>
       </dl>
 
       <?php if ($bisaEdit): ?>

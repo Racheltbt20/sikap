@@ -1,11 +1,13 @@
 <?php
 // app/Views/kelas/tambah.php
-$guruList = $guruList ?? [];
-$old      = $old ?? [];
-$errors   = $errors ?? [];
+$guruList      = $guruList ?? [];
+$daftarTingkat = $daftarTingkat ?? [];
+$old           = $old ?? [];
+$errors        = $errors ?? [];
 
 $err = fn($k) => isset($errors[$k]) ? ' has-error' : '';
-$waliLama = (string) ($old['wali_id'] ?? '');
+$waliLama    = (string) ($old['wali_id'] ?? '');
+$tingkatLama = (string) ($old['tingkat'] ?? '');
 
 $title = 'Tambah Kelas';
 include __DIR__ . '/../partials/head.php';
@@ -23,14 +25,29 @@ include __DIR__ . '/../partials/head.php';
     <?= \App\Core\Csrf::field() ?>
     <div class="form__body">
 
-      <div class="field<?= $err('nama') ?>">
-        <label class="field__label" for="nama">Nama Kelas</label>
-        <div class="field__control">
-          <input class="field__input" type="text" id="nama" name="nama"
-                 placeholder="Contoh: XII IPA 2"
-                 value="<?= e($old['nama'] ?? '') ?>" required>
+      <div class="field-row">
+        <div class="field field--tingkat<?= $err('tingkat') ?>">
+          <label class="field__label" for="tingkat">Tingkat</label>
+          <div class="field__control">
+            <select class="field__select" id="tingkat" name="tingkat" required>
+              <option value="" disabled <?= $tingkatLama === '' ? 'selected' : '' ?>>--</option>
+              <?php foreach ($daftarTingkat as $t): ?>
+                <option value="<?= e($t) ?>" <?= $tingkatLama === $t ? 'selected' : '' ?>><?= e($t) ?></option>
+              <?php endforeach; ?>
+            </select>
+          </div>
+          <p class="field__error"><?= e($errors['tingkat'] ?? '') ?></p>
         </div>
-        <p class="field__error"><?= e($errors['nama'] ?? '') ?></p>
+
+        <div class="field<?= $err('nama_sisa') ?>">
+          <label class="field__label" for="nama_sisa">Nama Kelas</label>
+          <div class="field__control">
+            <input class="field__input" type="text" id="nama_sisa" name="nama_sisa"
+                   placeholder="Contoh: IPA 2"
+                   value="<?= e($old['nama_sisa'] ?? '') ?>" required>
+          </div>
+          <p class="field__error"><?= e($errors['nama_sisa'] ?? '') ?></p>
+        </div>
       </div>
 
       <div class="field<?= $err('wali_id') ?>">

@@ -101,16 +101,3 @@ CREATE TABLE penebusan (
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL,
   FOREIGN KEY (jenis_penebusan_id) REFERENCES jenis_penebusan(id) ON DELETE RESTRICT
 ) ENGINE=InnoDB;
-
--- ========================
--- AKUMULASI POIN (per siswa per bulan)
--- ========================
-CREATE TABLE akumulasi_poin (
-  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  siswa_id INT UNSIGNED NOT NULL,
-  bulan DATE NOT NULL,
-  total_poin DECIMAL(6,2) NOT NULL DEFAULT 0,
-  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  FOREIGN KEY (siswa_id) REFERENCES siswa(id) ON DELETE CASCADE,
-  UNIQUE KEY uq_siswa_bulan (siswa_id, bulan)
-) ENGINE=InnoDB;

@@ -10,7 +10,7 @@ use App\Controllers\KelasController;
 use App\Controllers\AkunController;
 use App\Controllers\JenisPelanggaranController;
 use App\Controllers\JenisPenebusanController;
-use App\Controllers\AkumulasiPoinController;
+use App\Controllers\RekapitulasiPelanggaranController;
 use App\Controllers\LainnyaController;
 
 // ===== AUTH =====
@@ -77,8 +77,8 @@ $router->get('/jenis-penebusan/{id}/edit', [JenisPenebusanController::class, 'ed
 $router->put('/jenis-penebusan/{id}', [JenisPenebusanController::class, 'update']);
 
 // ===== AKUMULASI POIN =====
-$router->get('/akumulasi-poin', [AkumulasiPoinController::class, 'index']);
-$router->get('/akumulasi-poin/export', [AkumulasiPoinController::class, 'export']);
+$router->get('/rekapitulasi-pelanggaran', [RekapitulasiPelanggaranController::class, 'index']);
+$router->get('/rekapitulasi-pelanggaran/export', [RekapitulasiPelanggaranController::class, 'export']);
 
 // ===== LAINNYA =====
 $router->get('/lainnya', [LainnyaController::class, 'index']);

@@ -9,7 +9,6 @@ use App\Core\Response;
 use App\Models\Pelanggaran;
 use App\Models\JenisPelanggaran;
 use App\Models\Siswa;
-use App\Models\AkumulasiPoin;
 use App\Models\Kelas;
 
 class PelanggaranController
@@ -172,8 +171,6 @@ class PelanggaranController
             $tanggal,
             $fotoFileName
         );
-
-        AkumulasiPoin::tambahPoin($siswaId, (float) $jenisPelanggaran['poin_pelanggaran']);
 
         Response::withMessage('/pelanggaran', 'success', 'Pelanggaran berhasil dicatat.');
     }

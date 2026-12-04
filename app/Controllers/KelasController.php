@@ -34,9 +34,10 @@ class KelasController
         unset($_SESSION['errors'], $_SESSION['old']);
 
         Response::view('kelas/tambah', [
-            'guruList' => Kelas::guruBelumJadiWali(),
-            'old'      => $old,
-            'errors'   => $errors,
+            'guruList'      => Kelas::guruBelumJadiWali(),
+            'daftarTingkat' => Kelas::DAFTAR_TINGKAT,
+            'old'           => $old,
+            'errors'        => $errors,
         ]);
     }
 
@@ -45,23 +46,28 @@ class KelasController
     {
         Auth::requireRole(['kesiswaan']);
 
-        $namaKelas   = trim((string) $request->input('nama', ''));
+        $tingkat     = trim((string) $request->input('tingkat', ''));
+        $namaSisa    = trim((string) $request->input('nama_sisa', ''));
         $waliKelasId = (int) $request->input('wali_id');
 
         $errors = [];
 
-        if ($namaKelas === '') {
-            $errors['nama'] = 'Nama kelas wajib diisi.';
-        } elseif (Kelas::isNamaTaken($namaKelas)) {
-            // Sesuai alur alternatif use case (10): nama kelas sudah terdaftar
-            $errors['nama'] = 'Nama kelas sudah terdaftar.';
+        if (!in_array($tingkat, Kelas::DAFTAR_TINGKAT, true)) {
+            $errors['tingkat'] = 'Tingkat wajib dipilih.';
+        }
+        if ($namaSisa === '') {
+            $errors['nama_sisa'] = 'Nama kelas wajib diisi.';
+        }
+
+        $namaKelas = Kelas::gabungTingkat($tingkat, $namaSisa);
+
+        if (empty($errors['tingkat']) && empty($errors['nama_sisa']) && Kelas::isNamaTaken($namaKelas)) {
+            $errors['nama_sisa'] = 'Nama kelas sudah terdaftar.';
         }
 
         if ($waliKelasId <= 0) {
             $errors['wali_id'] = 'Wali kelas wajib dipilih.';
         } else {
-            // Jaga-jaga kalau user iseng kirim wali_id yang sebenarnya
-            // udah jadi wali kelas lain (misal lewat DevTools, bukan dari dropdown resmi)
             $guruTersedia = array_column(Kelas::guruBelumJadiWali(), 'id');
             if (!in_array($waliKelasId, $guruTersedia, true)) {
                 $errors['wali_id'] = 'Guru yang dipilih sudah menjadi wali kelas lain.';
@@ -70,7 +76,7 @@ class KelasController
 
         if (!empty($errors)) {
             $_SESSION['errors'] = $errors;
-            $_SESSION['old']    = ['nama' => $namaKelas, 'wali_id' => $waliKelasId ?: null];
+            $_SESSION['old']    = ['tingkat' => $tingkat, 'nama_sisa' => $namaSisa, 'wali_id' => $waliKelasId ?: null];
             Response::redirect('/kelas/tambah');
             return;
         }
@@ -91,8 +97,6 @@ class KelasController
             return;
         }
 
-        // Dropdown wali kelas: guru yang belum jadi wali manapun, DITAMBAH
-        // wali kelas INI SENDIRI (kalau ada), biar tetep muncul & terpilih di edit.
         $guruTersedia = Kelas::guruBelumJadiWali();
         if ($kelas['wali_kelas_id'] !== null) {
             $sudahAda = array_filter($guruTersedia, fn($g) => (int) $g['id'] === (int) $kelas['wali_kelas_id']);
@@ -104,13 +108,17 @@ class KelasController
             }
         }
 
+        $pisah = Kelas::pisahTingkat($kelas['nama_kelas']);
+
         Response::view('kelas/edit', [
             'kelas' => [
-                'id'      => $kelas['id'],
-                'nama'    => $kelas['nama_kelas'],
-                'wali_id' => $kelas['wali_kelas_id'],
+                'id'        => $kelas['id'],
+                'tingkat'   => $pisah['tingkat'],
+                'nama_sisa' => $pisah['sisa'],
+                'wali_id'   => $kelas['wali_kelas_id'],
             ],
-            'guru' => $guruTersedia,
+            'guru'          => $guruTersedia,
+            'daftarTingkat' => Kelas::DAFTAR_TINGKAT,
         ]);
     }
 
@@ -125,25 +133,30 @@ class KelasController
             return;
         }
 
-        $namaKelas   = trim((string) $request->input('nama', ''));
-        $waliKelasId = (int) $request->input('wali_id'); // 0 berarti "kosongkan wali kelas"
+        $tingkat     = trim((string) $request->input('tingkat', ''));
+        $namaSisa    = trim((string) $request->input('nama_sisa', ''));
+        $waliKelasId = (int) $request->input('wali_id');
 
-        if ($namaKelas === '') {
+        if (!in_array($tingkat, Kelas::DAFTAR_TINGKAT, true)) {
+            Response::withMessage('/kelas', 'error', 'Tingkat wajib dipilih.');
+            return;
+        }
+        if ($namaSisa === '') {
             Response::withMessage('/kelas', 'error', 'Nama kelas wajib diisi.');
             return;
         }
+
+        $namaKelas = Kelas::gabungTingkat($tingkat, $namaSisa);
 
         if (Kelas::isNamaTaken($namaKelas, (int) $id)) {
             Response::withMessage('/kelas', 'error', 'Nama kelas sudah digunakan kelas lain.');
             return;
         }
 
-        $waliBaru = null; // default: dikosongkan
+        $waliBaru = null;
 
         if ($waliKelasId > 0) {
-            // Guru/kesiswaan boleh dipilih lagi kalau dia emang wali kelas INI juga
-            // (makanya exclude $id), tapi tetep ditolak kalau sekarang jadi wali kelas LAIN
-            $guruTersedia = array_column(Kelas::guruBelumJadiWali(), 'id');
+            $guruTersedia   = array_column(Kelas::guruBelumJadiWali(), 'id');
             $isWaliKelasIni = (int) $kelasLama['wali_kelas_id'] === $waliKelasId;
 
             if (!in_array($waliKelasId, $guruTersedia, true) && !$isWaliKelasIni) {

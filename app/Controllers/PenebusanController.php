@@ -9,7 +9,6 @@ use App\Core\Response;
 use App\Models\Penebusan;
 use App\Models\JenisPenebusan;
 use App\Models\Siswa;
-use App\Models\AkumulasiPoin;
 use App\Models\Kelas;
 
 class PenebusanController
@@ -156,12 +155,6 @@ class PenebusanController
         }
 
         Penebusan::updateStatus((int) $id, $keputusan);
-
-        // Sesuai use case (6): poin siswa dikurangi HANYA kalau tugas dinyatakan selesai.
-        // Kalau ditolak, status berubah tapi poin tidak disentuh sama sekali.
-        if ($keputusan === 'selesai') {
-            AkumulasiPoin::kurangiPoin((int) $penebusan['siswa_id'], (float) $penebusan['poin_penebusan']);
-        }
 
         Response::withMessage('/penebusan', 'success', 'Verifikasi penebusan berhasil disimpan.');
     }

@@ -1,7 +1,8 @@
 <?php
 // app/Views/kelas/edit.php
-$title = 'Edit Kelas';
+$daftarTingkat = $daftarTingkat ?? [];
 
+$title = 'Edit Kelas';
 include __DIR__ . '/../partials/head.php';
 ?>
 <div class="app page">
@@ -18,10 +19,21 @@ include __DIR__ . '/../partials/head.php';
     <input type="hidden" name="_method" value="PUT">
 
     <div class="form__body">
-      <div class="field">
-        <label class="field__label" for="nama">Nama Kelas</label>
-        <input class="field__input" type="text" id="nama" name="nama"
-               value="<?= e($kelas['nama']) ?>" required>
+      <div class="field-row">
+        <div class="field field--tingkat">
+          <label class="field__label" for="tingkat">Tingkat</label>
+          <select class="field__select" id="tingkat" name="tingkat" required>
+            <?php foreach ($daftarTingkat as $t): ?>
+              <option value="<?= e($t) ?>" <?= $kelas['tingkat'] === $t ? 'selected' : '' ?>><?= e($t) ?></option>
+            <?php endforeach; ?>
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="nama_sisa">Nama Kelas</label>
+          <input class="field__input" type="text" id="nama_sisa" name="nama_sisa"
+                 value="<?= e($kelas['nama_sisa']) ?>" required>
+        </div>
       </div>
 
       <div class="field">

@@ -85,3 +85,26 @@ if (!function_exists('label_status_penebusan')) {
         return $status === 'pending' ? 'menunggu' : $status;
     }
 }
+
+if (!function_exists('format_tanggal_kejadian')) {
+    // Gabungin daftar tanggal jadi teks kayak "15, 27 Agustus, 10 September"
+    function format_tanggal_kejadian(array $tanggalList): string
+    {
+        $bulanNama = ['', 'Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+        sort($tanggalList);
+
+        $groups = [];
+        foreach ($tanggalList as $tgl) {
+            [$y, $m, $d] = explode('-', $tgl);
+            $groups[$y . '-' . $m][] = (int) $d;
+        }
+
+        $parts = [];
+        foreach ($groups as $key => $hariList) {
+            [, $m] = explode('-', $key);
+            $parts[] = implode(', ', $hariList) . ' ' . $bulanNama[(int) $m];
+        }
+
+        return implode(', ', $parts);
+    }
+}

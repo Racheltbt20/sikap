@@ -6,7 +6,7 @@ $menu = [
   'Kelola Data' => [
     ['Kelola Data Kelas', '/kelas'],
     ['Kelola Data Siswa', '/siswa'],
-    ['Ekspor Data',       '/akumulasi-poin'],
+    ['Rekapitulasi Pelanggaran', '/rekapitulasi-pelanggaran'],
   ],
   'Pengaturan Sistem' => [
     ['Kelola Akun & Peran Pengguna', '/akun'],

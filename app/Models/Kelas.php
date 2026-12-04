@@ -7,6 +7,22 @@ use App\Core\Database;
 
 class Kelas
 {
+    public const DAFTAR_TINGKAT = ['X', 'XI', 'XII'];
+
+    public static function pisahTingkat(string $namaKelas): array
+    {
+        $parts = explode(' ', trim($namaKelas), 2);
+        return [
+            'tingkat' => $parts[0] ?? '',
+            'sisa'    => $parts[1] ?? '',
+        ];
+    }
+
+    public static function gabungTingkat(string $tingkat, string $sisa): string
+    {
+        return trim($tingkat . ' ' . trim($sisa));
+    }
+
     public static function all(): array
     {
         // JOIN ke users biar nama wali kelas ikut kebawa, nggak perlu query terpisah tiap baris
