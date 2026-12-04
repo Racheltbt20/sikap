@@ -3,6 +3,7 @@
 $roles  = $roles ?? ['kesiswaan' => 'Kesiswaan', 'guru' => 'Guru', 'kepala_sekolah' => 'Kepala Sekolah'];
 $old    = $old ?? [];
 $errors = $errors ?? [];
+$kepsekSudahAda = $kepsekSudahAda ?? false;
 
 $err = fn($k) => isset($errors[$k]) ? ' has-error' : '';
 
@@ -67,7 +68,12 @@ include __DIR__ . '/../partials/head.php';
             <select class="field__select" id="role" name="role" required>
               <option value="" disabled <?= empty($old['role']) ? 'selected' : '' ?>>-- Pilih role --</option>
               <?php foreach ($roles as $value => $label): ?>
-                <option value="<?= e($value) ?>" <?= ($old['role'] ?? '') === $value ? 'selected' : '' ?>><?= e($label) ?></option>
+                <?php $kunci = $value === 'kepala_sekolah' && $kepsekSudahAda; ?>
+                <option value="<?= e($value) ?>"
+                        <?= ($old['role'] ?? '') === $value ? 'selected' : '' ?>
+                        <?= $kunci ? 'disabled' : '' ?>>
+                  <?= e($label) ?><?= $kunci ? ' (sudah terisi)' : '' ?>
+                </option>
               <?php endforeach; ?>
             </select>
           </div>

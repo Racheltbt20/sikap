@@ -65,6 +65,22 @@ class User
         return (bool) $stmt->fetch();
     }
 
+    // Role "kepala_sekolah" cuma boleh dipegang 1 akun. $excludeId dipakai pas edit,
+    // supaya akun kepala sekolah yang lagi diedit itu sendiri nggak dianggap "udah ada yang pegang".
+    public static function kepalaSekolahExists(?int $excludeId = null): bool
+    {
+        $db = Database::getConnection();
+
+        if ($excludeId !== null) {
+            $stmt = $db->prepare("SELECT id FROM users WHERE role = 'kepala_sekolah' AND id != :id LIMIT 1");
+            $stmt->execute(['id' => $excludeId]);
+        } else {
+            $stmt = $db->query("SELECT id FROM users WHERE role = 'kepala_sekolah' LIMIT 1");
+        }
+
+        return (bool) $stmt->fetch();
+    }
+
     public static function create(string $nama, string $username, string $password, string $role): int
     {
         $db = Database::getConnection();

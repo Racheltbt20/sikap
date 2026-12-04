@@ -33,8 +33,9 @@ class AkunController
         unset($_SESSION['errors'], $_SESSION['old']);
 
         Response::view('akun/tambah', [
-            'old'    => $old,
-            'errors' => $errors,
+            'old'            => $old,
+            'errors'         => $errors,
+            'kepsekSudahAda' => User::kepalaSekolahExists(),
         ]);
     }
 
@@ -78,6 +79,9 @@ class AkunController
 
         if ($role === '' || !in_array($role, $rolesValid, true)) {
             $errors['role'] = 'Role wajib dipilih.';
+        } elseif ($role === 'kepala_sekolah' && User::kepalaSekolahExists()) {
+            // Cegah lebih dari satu akun Kepala Sekolah
+            $errors['role'] = 'Sudah ada akun dengan role Kepala Sekolah.';
         }
 
         if (!empty($errors)) {
@@ -104,7 +108,8 @@ class AkunController
         }
 
         Response::view('akun/edit', [
-            'akun' => $akun,
+            'akun'           => $akun,
+            'kepsekSudahAda' => User::kepalaSekolahExists((int) $id),
         ]);
     }
 
@@ -134,6 +139,11 @@ class AkunController
 
         if (!in_array($role, $rolesValid, true)) {
             Response::withMessage('/akun', 'error', 'Role tidak valid.');
+            return;
+        }
+
+        if ($role === 'kepala_sekolah' && User::kepalaSekolahExists((int) $id)) {
+            Response::withMessage('/akun', 'error', 'Sudah ada akun dengan role Kepala Sekolah.');
             return;
         }
 

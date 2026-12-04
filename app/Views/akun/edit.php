@@ -66,7 +66,12 @@ $roles = ['kesiswaan' => 'Kesiswaan', 'guru' => 'Guru', 'kepala_sekolah' => 'Kep
         <div class="field__control">
           <select class="field__select" id="role" name="role" required>
             <?php foreach ($roles as $value => $label): ?>
-              <option value="<?= e($value) ?>" <?= ($akun['role'] ?? '') === $value ? 'selected' : '' ?>><?= e($label) ?></option>
+              <?php $kunci = $value === 'kepala_sekolah' && $kepsekSudahAda; ?>
+              <option value="<?= e($value) ?>"
+                      <?= ($akun['role'] ?? '') === $value ? 'selected' : '' ?>
+                      <?= $kunci ? 'disabled' : '' ?>>
+                <?= e($label) ?><?= $kunci ? ' (sudah terisi)' : '' ?>
+              </option>
             <?php endforeach; ?>
           </select>
         </div>

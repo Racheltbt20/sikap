@@ -23,29 +23,31 @@ include __DIR__ . '/../partials/head.php';
   </header>
 
   <main class="page__body">
-    <?php if (empty($daftar)): ?>
-      <p class="empty">Belum ada siswa pada kelas ini.</p>
-    <?php else: ?>
-      <ul class="nav-list">
-        <?php foreach ($daftar as $s): ?>
-        <li>
-          <div class="nav-card nav-card--row">
-            <a class="nav-card__link" href="/siswa/<?= urlencode((string) $s['id']) ?>">
-              <div class="avatar" aria-hidden="true"><?= e(mb_strtoupper(mb_substr($s['nama'], 0, 1))) ?></div>
-              <div class="nav-card__body">
-                <p class="nav-card__title"><?= e($s['nama']) ?></p>
-                <p class="nav-card__sub">No. Absen : <?= sprintf('%02d', (int) $s['absen']) ?></p>
-              </div>
-            </a>
-            <button type="button" class="icon-btn" aria-label="Hapus <?= e($s['nama']) ?>"
-                    data-hapus data-id="<?= e($s['id']) ?>" data-nama="<?= e($s['nama']) ?>">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-            </button>
-          </div>
-        </li>
-        <?php endforeach; ?>
-      </ul>
-    <?php endif; ?>
+    <input class="search" type="search" id="cari" placeholder="Cari nama siswa..." autocomplete="off">
+
+    <ul class="nav-list" id="daftar">
+      <?php foreach ($daftar as $s): ?>
+      <li data-search="<?= e(mb_strtolower($s['nama'] . ' ' . sprintf('%02d', (int) $s['absen']))) ?>">
+        <div class="nav-card nav-card--row">
+          <a class="nav-card__link" href="/siswa/<?= urlencode((string) $s['id']) ?>">
+            <div class="avatar" aria-hidden="true"><?= e(mb_strtoupper(mb_substr($s['nama'], 0, 1))) ?></div>
+            <div class="nav-card__body">
+              <p class="nav-card__title"><?= e($s['nama']) ?></p>
+              <p class="nav-card__sub">No. Absen : <?= sprintf('%02d', (int) $s['absen']) ?></p>
+            </div>
+          </a>
+          <button type="button" class="icon-btn" aria-label="Hapus <?= e($s['nama']) ?>"
+                  data-hapus data-id="<?= e($s['id']) ?>" data-nama="<?= e($s['nama']) ?>">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+      </li>
+      <?php endforeach; ?>
+    </ul>
+
+    <p class="empty" id="kosong" <?= empty($daftar) ? '' : 'hidden' ?>>
+      <?= empty($daftar) ? 'Belum ada siswa pada kelas ini.' : 'Siswa tidak ditemukan.' ?>
+    </p>
   </main>
 
   <!-- Tombol tambah siswa -->
@@ -80,6 +82,7 @@ include __DIR__ . '/../partials/head.php';
   include __DIR__ . '/../partials/bottom_nav.php'; ?>
 </div>
 
+<?php include __DIR__ . '/../partials/search_script.php'; ?>
 <script>
 (function () {
   var sheet = document.getElementById('sheet');
