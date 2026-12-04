@@ -19,6 +19,7 @@ class LainnyaController
         // Guru & Kepala Sekolah nyusul begitu desainnya ada dari temen kamu.
         $viewPerRole = [
             'kesiswaan' => 'lainnya/kesiswaan',
+            'guru'      => 'lainnya/guru',
         ];
 
         if (!isset($viewPerRole[$role])) {
