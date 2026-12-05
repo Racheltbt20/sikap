@@ -14,6 +14,6 @@ RewriteRule ^ - [L]
 RewriteRule ^ index.php [L]
 
 # Cegah akses langsung ke file sensitif kalau somehow ke-expose
-<FilesMatch "\.(sql|md|json)$">
+<FilesMatch "^(?!manifest\.json$).*\.(sql|md|json)$">
     Require all denied
 </FilesMatch>

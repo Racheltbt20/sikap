@@ -86,7 +86,7 @@ class KelasController
         Response::withMessage('/kelas', 'success', 'Data kelas berhasil ditambahkan.');
     }
 
-    // Use case (11): form edit data kelasw
+    // Use case (11): form edit data kelas
     public function edit(Request $request, string $id): void
     {
         Auth::requireRole(['kesiswaan']);

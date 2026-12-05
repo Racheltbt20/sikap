@@ -14,6 +14,7 @@ use App\Controllers\RekapitulasiPelanggaranController;
 use App\Controllers\LainnyaController;
 
 // ===== AUTH =====
+$router->get('/', [AuthController::class, 'root']);
 $router->get('/login', [AuthController::class, 'showLoginForm']);
 $router->post('/auth/login', [AuthController::class, 'login']);
 $router->post('/auth/logout', [AuthController::class, 'logout']);

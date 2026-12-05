@@ -10,6 +10,19 @@ use App\Models\User;
 
 class AuthController
 {
+    public function root(Request $request): void
+    {
+        // Path "/" itu sendiri bukan halaman, cuma gerbang:
+        // kalau udah login langsung ke dashboard masing-masing,
+        // kalau belum ya ke halaman login.
+        if (Auth::check()) {
+            Response::redirect($this->dashboardPathFor(Auth::role()));
+            return;
+        }
+
+        Response::redirect('/login');
+    }
+
     public function showLoginForm(Request $request): void
     {
         // Kalau udah login, jangan biarin balik ke halaman login lagi
