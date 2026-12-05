@@ -79,7 +79,6 @@ CREATE TABLE jenis_penebusan (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   nama_tugas VARCHAR(150) NOT NULL UNIQUE,
   poin_penebusan DECIMAL(5,2) NOT NULL,
-  poin_terpakai DECIMAL(5,2) NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
@@ -93,6 +92,7 @@ CREATE TABLE penebusan (
   user_id INT UNSIGNED NULL,
   jenis_penebusan_id INT UNSIGNED NOT NULL,
   poin DECIMAL(5,2) NOT NULL,
+  poin_terpakai DECIMAL(5,2) NULL,
   tanggal_awal DATE NOT NULL,
   tanggal_selesai DATE NULL,
   status ENUM('pending', 'selesai', 'ditolak') NOT NULL DEFAULT 'pending',
