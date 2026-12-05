@@ -17,8 +17,7 @@ class AkumulasiPoin
         $stmtPel->execute(['id' => $siswaId]);
         $totalPelanggaran = (float) $stmtPel->fetch()['total'];
 
-        $stmtPen = $db->prepare("SELECT COALESCE(SUM(poin), 0) AS total FROM penebusan WHERE siswa_id = :id AND status = 'selesai'");
-        $stmtPen->execute(['id' => $siswaId]);
+        $stmtPen = $db->prepare("SELECT COALESCE(SUM(poin_terpakai), 0) AS total FROM penebusan WHERE siswa_id = :id AND status = 'selesai'");        $stmtPen->execute(['id' => $siswaId]);
         $totalPenebusan = (float) $stmtPen->fetch()['total'];
 
         return max(0.0, $totalPelanggaran - $totalPenebusan);
@@ -37,7 +36,7 @@ class AkumulasiPoin
                  SELECT siswa_id, SUM(poin) AS total FROM pelanggaran GROUP BY siswa_id
              ) pel ON pel.siswa_id = siswa.id
              LEFT JOIN (
-                 SELECT siswa_id, SUM(poin) AS total FROM penebusan WHERE status = 'selesai' GROUP BY siswa_id
+                 SELECT siswa_id, SUM(poin_terpakai) AS total FROM penebusan WHERE status = 'selesai' GROUP BY siswa_id
              ) pen ON pen.siswa_id = siswa.id"
         );
 

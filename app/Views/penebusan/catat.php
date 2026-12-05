@@ -97,10 +97,11 @@ include __DIR__ . '/../partials/head.php';
       poin.classList.toggle('is-filled', !!j);
     }
 
-    // Isi ulang dropdown tugas penebusan, HANYA yang poinnya <= poin siswa terpilih
+    // Dropdown tugas penebusan: SEMUA tugas ditampilin (berapapun poinnya), selama
+    // siswa yang dipilih masih punya sisa poin. Kalau sisa poinnya 0, dropdown kosong.
     function filterJenis(terpilih) {
       const tersedia = poinSiswaTerpilih();
-      const valid = DATA.jenis.filter(j => Number(j.poin) <= tersedia);
+      const valid = tersedia > 0 ? DATA.jenis : [];
       isi(jenis, valid, 'Pilih tugas penebusan', terpilih);
       tampilkanPoin();
     }

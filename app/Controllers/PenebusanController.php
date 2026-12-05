@@ -118,12 +118,13 @@ class PenebusanController
             $errors['jenis_penebusan_id'] = 'Tugas penebusan tidak ditemukan.';
         }
 
-        // Cegah "nabung" poin penebusan: tugas yang dipilih nggak boleh lebih besar
-        // dari poin siswa yang beneran tersedia saat ini.
-        if ($siswa !== null && $jenisPenebusan !== null) {
+        // Siswa boleh milih tugas penebusan BERAPAPUN poinnya (nggak lagi dibatesin
+        // harus <= poin tersedia) - yang penting siswanya masih punya sisa poin buat
+        // ditebus sama sekali. Poin yang beneran kepake baru ditentuin pas verifikasi.
+        if ($siswa !== null) {
             $poinTersedia = AkumulasiPoin::bySiswa($siswaId);
-            if ((float) $jenisPenebusan['poin_penebusan'] > $poinTersedia) {
-                $errors['jenis_penebusan_id'] = 'Poin siswa tidak cukup untuk tugas penebusan ini.';
+            if ($poinTersedia <= 0) {
+                $errors['siswa_id'] = 'Siswa ini tidak memiliki sisa poin untuk ditebus.';
             }
         }
 
@@ -168,20 +169,27 @@ class PenebusanController
             return;
         }
 
+        $poinTerpakai = null;
+
         if ($keputusan === 'selesai') {
             // Cek ULANG di sini, bukan cuma waktu dicatat dulu - antara dicatat (pending)
             // dan diverifikasi, poin siswa bisa berubah (pelanggaran baru, atau penebusan
-            // lain buat siswa yang sama udah lebih dulu disetujui). Ini satu-satunya
-            // titik yang beneran menentukan poin akhirnya berkurang, jadi di sinilah
-            // dicegah supaya poin siswa nggak pernah jadi minus.
+            // lain buat siswa yang sama udah lebih dulu disetujui).
             $poinTersedia = AkumulasiPoin::bySiswa((int) $penebusan['siswa_id']);
-            if ((float) $penebusan['poin_penebusan'] > $poinTersedia) {
-                Response::withMessage('/penebusan', 'error', "Poin siswa tidak cukup untuk menyelesaikan penebusan ini (sisa poin saat ini: {$poinTersedia}).");
+
+            if ($poinTersedia <= 0) {
+                Response::withMessage('/penebusan', 'error', 'Siswa ini sudah tidak memiliki sisa poin, penebusan tidak bisa diselesaikan.');
                 return;
             }
+
+            // Ini titik kuncinya: poin yang BENERAN kepake nggak pernah lebih besar
+            // dari sisa poin siswa saat ini, walau poin nominal tugasnya lebih besar.
+            // Begitu dikunci di sini, nilainya nggak dihitung ulang lagi selamanya -
+            // jadi pelanggaran baru nanti nggak akan pernah "ketutupan" sama kelebihan ini.
+            $poinTerpakai = min((float) $penebusan['poin_penebusan'], $poinTersedia);
         }
 
-        Penebusan::updateStatus((int) $id, $keputusan);
+        Penebusan::updateStatus((int) $id, $keputusan, $poinTerpakai);
 
         Response::withMessage('/penebusan', 'success', 'Verifikasi penebusan berhasil disimpan.');
     }

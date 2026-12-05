@@ -104,14 +104,21 @@ class Penebusan
         return (int) $db->lastInsertId();
     }
 
-    public static function updateStatus(int $id, string $status): void
+    // $poinTerpakai WAJIB diisi kalau $status = 'selesai' (dikunci selamanya, nggak dihitung ulang
+    // lagi setelah ini). Dibiarin null buat status 'ditolak', karena nggak ada poin yang kepake.
+    public static function updateStatus(int $id, string $status, ?float $poinTerpakai = null): void
     {
         $db = Database::getConnection();
         $tanggalSelesai = in_array($status, ['selesai', 'ditolak'], true) ? date('Y-m-d') : null;
 
         $stmt = $db->prepare(
-            'UPDATE penebusan SET status = :status, tanggal_selesai = :tanggal_selesai WHERE id = :id'
+            'UPDATE penebusan SET status = :status, poin_terpakai = :poin_terpakai, tanggal_selesai = :tanggal_selesai WHERE id = :id'
         );
-        $stmt->execute(['status' => $status, 'tanggal_selesai' => $tanggalSelesai, 'id' => $id]);
+        $stmt->execute([
+            'status'        => $status,
+            'poin_terpakai' => $poinTerpakai,
+            'tanggal_selesai' => $tanggalSelesai,
+            'id'            => $id,
+        ]);
     }
 }
