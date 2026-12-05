@@ -55,7 +55,7 @@
               <p class="record__desc"><?= e($p['nama_pelanggaran']) ?></p>
               <p class="record__desc"><?= e(tgl_indo($p['tanggal'])) ?> • <?= e($p['nama_pencatat']) ?></p>
             </div>
-            <span class="record__points">+ <?= (int)$p['poin_pelanggaran'] ?></span>
+            <span class="record__points">+ <?= format_poin($p['poin_pelanggaran']) ?></span>
           </li>
         <?php endforeach; ?>
       </ul>

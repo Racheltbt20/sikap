@@ -62,7 +62,7 @@ include __DIR__ . '/../partials/head.php';
             <p class="record__name"><?= e($siswa['nama_siswa']) ?> - <?= e($siswa['nama_kelas']) ?></p>
             <p class="record__desc"><?= (int) $siswa['jumlah_pelanggaran'] ?> Pelanggaran tercatat</p>
           </div>
-          <span class="record__points record__points--maroon"><?= (int) $siswa['total_poin'] ?> poin</span>
+          <span class="record__points record__points--maroon"><?= format_poin($siswa['total_poin']) ?> poin</span>
           <svg class="rekap-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
         </summary>
         <div class="rekap-card__body">
@@ -72,7 +72,7 @@ include __DIR__ . '/../partials/head.php';
               <p class="rekap-detail-row__jenis"><?= e($r['nama_pelanggaran']) ?></p>
               <p class="rekap-detail-row__tanggal"><?= e(format_tanggal_kejadian($r['tanggal'])) ?></p>
             </div>
-            <span class="rekap-detail-row__poin">+<?= (int) $r['total_poin'] ?></span>
+            <span class="rekap-detail-row__poin">+<?= format_poin($r['total_poin']) ?></span>
           </div>
           <?php endforeach; ?>
         </div>

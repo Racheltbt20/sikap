@@ -37,7 +37,7 @@ include __DIR__ . '/../partials/head.php';
                 <div class="jenis-card jenis-card--row">
                 <a class="jenis-card__link" href="/jenis-pelanggaran/<?= urlencode((string) $j['id']) ?>/edit">
                     <span class="jenis-card__nama"><?= e($j['nama']) ?></span>
-                    <span class="jenis-card__poin"><?= (int) $j['poin'] ?> poin</span>
+                    <span class="jenis-card__poin"><?= format_poin($j['poin']) ?> poin</span>
                 </a>
                 <button type="button" class="jenis-card__hapus js-hapus"
                         data-id="<?= (int) $j['id'] ?>" data-nama="<?= e($j['nama']) ?>"

@@ -20,7 +20,7 @@ include __DIR__ . '/../partials/head.php';
       <div class="info-row"><dt>Kelas</dt><dd><?= e($p['nama_kelas']) ?></dd></div>
       <div class="info-row"><dt>Kategori</dt><dd><?= e($p['nama_kategori']) ?></dd></div>
       <div class="info-row"><dt>Jenis Pelanggaran</dt><dd><?= e($p['nama_pelanggaran']) ?></dd></div>
-      <div class="info-row"><dt>Poin</dt><dd class="info-row__danger">+<?= (int) $p['poin_pelanggaran'] ?></dd></div>
+      <div class="info-row"><dt>Poin</dt><dd class="info-row__danger">+<?= format_poin($p['poin_pelanggaran']) ?></dd></div>
       <div class="info-row"><dt>Tanggal</dt><dd><?= e(tgl_indo($p['tanggal'])) ?></dd></div>
       <div class="info-row"><dt>Dicatat oleh</dt><dd><?= e($p['nama_pencatat']) ?></dd></div>
     </dl>

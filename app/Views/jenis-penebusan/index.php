@@ -25,7 +25,7 @@ include __DIR__ . '/../partials/head.php';
             <li>
               <a class="jenis-card" href="/jenis-penebusan/<?= urlencode((string) $p['id']) ?>/edit">
                 <span class="jenis-card__nama"><?= e($p['nama']) ?></span>
-                <span class="jenis-card__poin jenis-card__poin--ok"><?= (int) $p['poin'] ?> poin</span>
+                <span class="jenis-card__poin jenis-card__poin--ok"><?= format_poin($p['poin']) ?> poin</span>
               </a>
             </li>
           <?php endforeach; ?>

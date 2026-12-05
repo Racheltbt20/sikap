@@ -24,7 +24,7 @@ include __DIR__ . '/../partials/head.php';
             <p class="record__desc"><?= e($r['nama_pelanggaran']) ?></p>
             <p class="record__desc"><?= e(tgl_indo($r['tanggal'])) ?> &bull; <b><?= e($r['nama_pencatat']) ?></b></p>
           </div>
-          <span class="record__points record__points--maroon">+<?= (int) $r['poin_pelanggaran'] ?></span>
+          <span class="record__points record__points--maroon">+<?= format_poin($r['poin_pelanggaran']) ?></span>
         </a>
       </li>
       <?php endforeach; ?>

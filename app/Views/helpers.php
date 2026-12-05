@@ -108,3 +108,12 @@ if (!function_exists('format_tanggal_kejadian')) {
         return implode(', ', $parts);
     }
 }
+
+if (!function_exists('format_poin')) {
+    // Format angka poin biar enak dibaca: "20.00" -> "20", "15.50" -> "15.5", "15.25" tetap "15.25"
+    function format_poin($poin): string
+    {
+        $formatted = rtrim(rtrim(number_format((float) $poin, 2, '.', ''), '0'), '.');
+        return $formatted === '' ? '0' : $formatted;
+    }
+}

@@ -64,7 +64,7 @@ include __DIR__ . '/../partials/head.php';
           <label class="field__label" for="poin">Poin</label>
           <div class="field__control">
             <input class="field__input" type="number" id="poin" name="poin"
-                   placeholder="Contoh: 5" min="1" step="1" inputmode="numeric"
+                   placeholder="Contoh: 5" min="0.01" step="0.01" inputmode="decimal"
                    value="<?= e($old['poin'] ?? '') ?>" required>
           </div>
           <p class="field__error"><?= e($errors['poin'] ?? '') ?></p>

@@ -36,7 +36,7 @@ include __DIR__ . '/../partials/head.php';
           <label class="field__label" for="poin">Poin</label>
           <div class="field__control">
             <input class="field__input" type="number" id="poin" name="poin"
-                   min="1" step="1" inputmode="numeric"
+                   min="0.01" step="0.01" inputmode="decimal"
                    value="<?= e($penebusan['poin'] ?? '') ?>" required>
           </div>
           <p class="field__error"><?= e($errors['poin'] ?? '') ?></p>

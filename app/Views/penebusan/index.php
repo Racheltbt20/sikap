@@ -35,7 +35,7 @@ $badge = [
             </div>
             <div class="record__side">
               <span class="badge ' . $badgeClass . '">' . $badgeText . '</span>
-              <span class="record__points record__points--ok">-' . (int) $r['poin_penebusan'] . '</span>
+              <span class="record__points record__points--ok">-' . format_poin($r['poin_penebusan']) . '</span>
             </div>';
         ?>
         <li data-search="<?= e(mb_strtolower($r['nama_siswa'])) ?>">
@@ -45,7 +45,7 @@ $badge = [
                     data-id="<?= (int) $r['id'] ?>"
                     data-nama="<?= e($r['nama_siswa']) ?>"
                     data-kelas="<?= e($r['nama_kelas']) ?>"
-                    data-poin="-<?= (int) $r['poin_penebusan'] ?>"><?= $isi ?></button>
+                    data-poin="-<?= format_poin($r['poin_penebusan']) ?>"><?= $isi ?></button>
           <?php else: ?>
             <div class="record"><?= $isi ?></div>
           <?php endif; ?>
