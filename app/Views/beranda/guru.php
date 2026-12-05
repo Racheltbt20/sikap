@@ -1,5 +1,7 @@
 <?php
 // app/Views/beranda/guru.php
+$user        = $user ?? ['nama' => '', 'role' => ''];
+$pelanggaran = $pelanggaran ?? [];
 $title = 'Beranda';
 include __DIR__ . '/../partials/head.php';
 ?>

@@ -6,7 +6,7 @@
 
 if (!function_exists('e')) {
     // Escape output ke HTML, dipakai buat semua data dinamis yang ditampilkan di View
-    function e($teks): string
+    function e(mixed $teks): string
     {
         return htmlspecialchars((string) $teks, ENT_QUOTES, 'UTF-8');
     }
@@ -111,7 +111,7 @@ if (!function_exists('format_tanggal_kejadian')) {
 
 if (!function_exists('format_poin')) {
     // Format angka poin biar enak dibaca: "20.00" -> "20", "15.50" -> "15.5", "15.25" tetap "15.25"
-    function format_poin($poin): string
+    function format_poin(int|float|string $poin): string
     {
         $formatted = rtrim(rtrim(number_format((float) $poin, 2, '.', ''), '0'), '.');
         return $formatted === '' ? '0' : $formatted;

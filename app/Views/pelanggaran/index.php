@@ -1,5 +1,11 @@
 <?php
 // app/Views/pelanggaran/index.php
+$daftarPelanggaran = $daftarPelanggaran ?? [];
+$totalPages        = $totalPages ?? 1;
+$currentPage       = $currentPage ?? 1;
+$totalData         = $totalData ?? 0;
+$pesan             = $pesan ?? null;
+
 $title = 'Pelanggaran';
 
 include __DIR__ . '/../partials/head.php';

@@ -1,5 +1,7 @@
 <?php
 // app/Views/kelas/edit.php
+$kelas         = $kelas ?? ['id' => 0, 'nama' => '', 'wali_id' => null];
+$guru          = $guru ?? [];
 $daftarTingkat = $daftarTingkat ?? [];
 
 $title = 'Edit Kelas';

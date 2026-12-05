@@ -2,7 +2,7 @@
 // app/Views/jenis-penebusan/edit.php
 // Dikirim controller: $penebusan = ['id','nama','poin'], $errors (opsional, kalau validasi gagal)
 $errors = $errors ?? [];
-
+$penebusan   = $penebusan ?? ['id' => 0, 'nama' => '', 'poin' => 0];
 $err = fn($k) => isset($errors[$k]) ? ' has-error' : '';
 
 $title = 'Edit Jenis Penebusan';

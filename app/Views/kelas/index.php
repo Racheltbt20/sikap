@@ -1,5 +1,6 @@
 <?php
 // app/Views/kelas/index.php
+$daftarKelas = $daftarKelas ?? [];
 $title = 'Kelola Data Kelas';
 $pesan = $pesan ?? null;
 

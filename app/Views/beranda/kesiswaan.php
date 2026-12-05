@@ -1,5 +1,7 @@
 <?php
 // app/Views/beranda/kesiswaan.php
+$user        = $user ?? ['nama' => '', 'role' => ''];
+$pelanggaran = $pelanggaran ?? [];
 ?>
 <!DOCTYPE html>
 <html lang="id">

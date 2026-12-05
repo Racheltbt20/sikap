@@ -1,5 +1,7 @@
 <?php
 // app/Views/beranda/kepala-sekolah.php
+$user        = $user ?? ['nama' => '', 'role' => ''];
+$pelanggaran = $pelanggaran ?? [];
 $title = 'Beranda';
 include __DIR__ . '/../partials/head.php';
 ?>

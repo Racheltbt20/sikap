@@ -2,6 +2,7 @@
 // app/Views/jenis-penebusan/index.php
 // Variabel dari controller: $penebusan = [ ['id','nama','poin'], ... ]
 $penebusan = $penebusan ?? [];
+$pesan       = $pesan ?? null; 
 
 $title = 'Jenis Penebusan';
 include __DIR__ . '/../partials/head.php';

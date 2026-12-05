@@ -1,5 +1,7 @@
 <?php
 // app/Views/akun/edit.php
+$akun           = $akun ?? ['id' => 0, 'nama' => '', 'username' => '', 'role' => ''];
+$kepsekSudahAda = $kepsekSudahAda ?? false;
 $title = 'Edit Akun';
 include __DIR__ . '/../partials/head.php';
 

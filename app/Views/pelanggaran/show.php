@@ -1,5 +1,6 @@
 <?php
 // app/Views/pelanggaran/show.php
+$pelanggaran = $pelanggaran ?? [];
 $p = $pelanggaran;
 
 $title = 'Detail Pelanggaran';

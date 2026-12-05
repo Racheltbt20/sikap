@@ -1,5 +1,10 @@
 <?php
 // app/Views/penebusan/index.php
+$daftarPenebusan = $daftarPenebusan ?? [];
+$totalPages      = $totalPages ?? 1;
+$currentPage     = $currentPage ?? 1;
+$totalData       = $totalData ?? 0;
+
 $bisaKelola = \App\Core\Auth::role() === 'kesiswaan';
 
 $title = 'Penebusan';
