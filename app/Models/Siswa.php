@@ -10,7 +10,7 @@ class Siswa
     public static function all(): array
     {
         $db = Database::getConnection();
-        $stmt = $db->query('SELECT id, nama, kelas_id FROM siswa ORDER BY nama ASC');
+        $stmt = $db->query('SELECT id, nama, kelas_id, no_absen FROM siswa ORDER BY nama ASC');
         return $stmt->fetchAll();
     }
     

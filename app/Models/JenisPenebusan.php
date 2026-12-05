@@ -49,4 +49,21 @@ class JenisPenebusan
         $stmt = $db->prepare('UPDATE jenis_penebusan SET nama_tugas = :nama, poin_penebusan = :poin WHERE id = :id');
         $stmt->execute(['nama' => $namaTugas, 'poin' => $poin, 'id' => $id]);
     }
+
+    // Dipakai di form Catat Penebusan: semua tugas + berapa kali masing-masing
+    // udah pernah dipakai, buat nentuin "tugas paling sering dipakai" yang
+    // ditampilin duluan pas combobox-nya baru dibuka (belum diketik apa-apa)
+    public static function untukPenebusan(): array
+    {
+        $db = Database::getConnection();
+        $stmt = $db->query(
+            "SELECT jenis_penebusan.id, jenis_penebusan.nama_tugas, jenis_penebusan.poin_penebusan,
+                    COUNT(penebusan.id) AS jumlah_pemakaian
+             FROM jenis_penebusan
+             LEFT JOIN penebusan ON penebusan.jenis_penebusan_id = jenis_penebusan.id
+             GROUP BY jenis_penebusan.id, jenis_penebusan.nama_tugas, jenis_penebusan.poin_penebusan
+             ORDER BY jenis_penebusan.nama_tugas ASC"
+        );
+        return $stmt->fetchAll();
+    }
 }

@@ -68,10 +68,11 @@ class PenebusanController
             return $s;
         }, Siswa::all());
         $daftarJenis = array_map(fn($j) => [
-            'id'   => $j['id'],
-            'nama' => $j['nama_tugas'],
-            'poin' => (float) $j['poin_penebusan'],
-        ], JenisPenebusan::all());
+            'id'    => $j['id'],
+            'nama'  => $j['nama_tugas'],
+            'poin'  => (float) $j['poin_penebusan'],
+            'pakai' => (int) $j['jumlah_pemakaian'],
+        ], JenisPenebusan::untukPenebusan());
 
         if (!empty($old['siswa_id'])) {
             $siswaLama = Siswa::findById((int) $old['siswa_id']);
