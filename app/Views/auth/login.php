@@ -14,30 +14,41 @@ $old_user = $old['username'] ?? '';
 <!DOCTYPE html>
 <html lang="id">
 <head>
+  <meta name="theme-color" content="#8A2626">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#F9FAFB">
   <title>Masuk - SIKAP</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css?v=<?= filemtime(__DIR__ . '/../../../public/assets/css/style.css') ?>">
+  <link rel="stylesheet" href="/assets/css/theme.css?v=<?= filemtime(__DIR__ . '/../../../public/assets/css/theme.css') ?>">
 </head>
 <body>
+<body>
+  <?php include __DIR__ . '/../partials/intro.php'; ?>
   <main class="app login">
-    <img class="login__logo" src="/assets/img/logo.png" alt="Logo madrasah">
 
-    <h1 class="login__title">Masuk</h1>
-    <p class="login__subtitle">Sistem Poin Pelanggaran Siswa</p>
+    <div class="login__hero">
+      <img class="login__logo" src="/assets/img/logo.png" alt="Logo madrasah">
+      <h1 class="login__brand">SIKAP</h1>
+      <p class="login__tagline">Sistem Informasi Kedisiplinan<br>dan Poin Siswa</p>
+    </div>
 
-    <form action="/auth/login" method="post">
+    <form class="login__card" action="/auth/login" method="post">
       <?= \App\Core\Csrf::field() ?>
+
+      <h2 class="login__heading">Masuk</h2>
 
       <div class="field">
         <label class="field__label" for="username">Username</label>
         <div class="field__control">
+          <svg class="field__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>
+          </svg>
           <input class="field__input" type="text" id="username" name="username"
-                 placeholder="Masukkan username" autocomplete="username"
+                 placeholder="Username" autocomplete="username"
                  autocapitalize="none" spellcheck="false"
                  value="<?= e($old_user) ?>" required>
         </div>
@@ -46,8 +57,12 @@ $old_user = $old['username'] ?? '';
       <div class="field">
         <label class="field__label" for="password">Password</label>
         <div class="field__control field__control--password">
+          <svg class="field__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+          </svg>
           <input class="field__input" type="password" id="password" name="password"
-                 placeholder="Masukkan password" autocomplete="current-password" required>
+                 placeholder="Password" autocomplete="current-password" required>
           <button class="field__toggle" type="button" id="togglePassword"
                   aria-label="Tampilkan password" aria-pressed="false">
             <svg class="icon-eye" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -66,32 +81,16 @@ $old_user = $old['username'] ?? '';
         </div>
       </div>
 
-      <button class="btn" type="submit">Log in</button>
+      <button class="btn" type="submit">Masuk</button>
     </form>
 
-    <?php if ($error !== ''): ?>
-      <p class="login__error" role="alert"><?= e($error) ?></p>
-    <?php elseif ($pesan !== ''): ?>
-      <div class="toast-wrap toast-wrap--no-nav" id="toast" role="status">
-        <p class="toast"><?= e($pesan) ?></p>
-      </div>
-    <?php endif; ?>
+    <?php
+    $pesan = $error !== '' ? $error : $pesan;
+    $tipe  = $error !== '' ? 'error' : 'success';
+    include __DIR__ . '/../partials/toast.php';
+    ?>
   </main>
 
-  <script>
-    const input  = document.getElementById('password');
-    const toggle = document.getElementById('togglePassword');
-    toggle.addEventListener('click', () => {
-      const show = input.type === 'password';
-      input.type = show ? 'text' : 'password';
-      toggle.setAttribute('aria-pressed', show);
-      toggle.setAttribute('aria-label', show ? 'Sembunyikan password' : 'Tampilkan password');
-    });
-
-    const toast = document.getElementById('toast');
-    if (toast) {
-      setTimeout(() => toast.remove(), 3000);
-    }
-  </script>
+  <script src="/assets/js/login.js"></script>
 </body>
 </html>

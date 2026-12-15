@@ -7,6 +7,7 @@ use App\Core\Auth;
 use App\Core\Request;
 use App\Core\Response;
 use App\Models\Pelanggaran;
+use App\Models\Penebusan;
 
 class BerandaController
 {
@@ -23,6 +24,12 @@ class BerandaController
 
         $pelanggaranTerbaru = Pelanggaran::terbaru(5);
 
+        $statistik = Pelanggaran::hitungStatistik();
+        if ($role === 'kesiswaan') {
+            // Hanya Kesiswaan yang memverifikasi penebusan
+            $statistik['menunggu'] = Penebusan::hitungMenunggu();
+        }
+
         $viewPerRole = [
             'kesiswaan'      => 'beranda/kesiswaan',
             'guru'           => 'beranda/guru',
@@ -32,6 +39,7 @@ class BerandaController
         Response::view($viewPerRole[$role], [
             'user'        => $user,
             'pelanggaran' => $pelanggaranTerbaru,
+            'statistik'   => $statistik,
         ]);
     }
 

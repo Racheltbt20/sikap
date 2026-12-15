@@ -5,12 +5,7 @@ include __DIR__ . '/../partials/head.php';
 ?>
   <div class="app page">
 
-    <header class="pagebar">
-      <a class="pagebar__back" href="/lainnya" aria-label="Kembali">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-      </a>
-      <h1 class="pagebar__title">Kelola Akun</h1>
-    </header>
+    <?php $judul = 'Kelola Akun'; include __DIR__ . '/../partials/header_utama.php'; ?>
 
     <main class="page__body">
       <input class="search" type="search" id="cari" placeholder="Cari nama akun..." autocomplete="off">
@@ -29,7 +24,7 @@ include __DIR__ . '/../partials/head.php';
               <button class="icon-btn js-hapus" type="button"
                       data-id="<?= (int) $a['id'] ?>" data-username="<?= e($a['username']) ?>"
                       aria-label="Hapus akun <?= e($a['nama']) ?>">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
               </button>
             </div>
           </li>
@@ -41,20 +36,14 @@ include __DIR__ . '/../partials/head.php';
       </p>
     </main>
 
-    <?php if ($pesan): ?>
-    <div class="toast-wrap toast-wrap--above-fab">
-      <p class="toast" id="toast" role="status"><?= e($pesan) ?></p>
-    </div>
-    <?php endif; ?>
+    <?php
+    $toastClass = 'toast-wrap--above-fab';
+    include __DIR__ . '/../partials/toast.php';
+    ?>
 
-    <!-- Tombol tambah akun -->
-    <div class="fab-wrap">
-      <a class="fab" href="/akun/tambah" aria-label="Tambah akun">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
-      </a>
-    </div>
-
-    <?php $active = 'lainnya';
+    <?php
+    $active = '';
+    $cta = ['/akun/tambah', 'Tambah akun'];
     include __DIR__ . '/../partials/bottom_nav.php'; ?>
   </div>
 
@@ -66,8 +55,7 @@ include __DIR__ . '/../partials/head.php';
     <div class="sheet__handle sheet__handle--maroon"></div>
     <h2 class="sheet__title" id="judulSheet">Hapus Akun?</h2>
     <p class="sheet__text">
-      Akun <span id="namaAkun"></span> akan dihapus dari sistem.
-      Riwayat pelanggaran yang pernah dicatat oleh akun ini tidak akan ikut terhapus.
+      Akun <span id="namaAkun"></span> akan dihapus. Riwayat pelanggaran yang pernah dicatat akun ini tetap tersimpan.
     </p>
     <div class="btn-row">
       <button class="btn btn--outline" type="button" id="batal">Batal</button>
@@ -76,39 +64,7 @@ include __DIR__ . '/../partials/head.php';
   </form>
 
   <?php include __DIR__ . '/../partials/search_script.php'; ?>
-  <script>
-    const sheet = document.getElementById('sheet');
-    const backdrop = document.getElementById('backdrop');
-    let pemicu = null;
-
-    function buka(tombol) {
-      pemicu = tombol;
-      document.getElementById('namaAkun').textContent = tombol.dataset.username;
-      sheet.action = '/akun/' + tombol.dataset.id;
-      backdrop.hidden = false;
-      sheet.hidden = false;
-      document.getElementById('batal').focus();
-    }
-
-    function tutup() {
-      sheet.hidden = true;
-      backdrop.hidden = true;
-      if (pemicu) pemicu.focus();
-    }
-
-    document.querySelectorAll('.js-hapus').forEach(t => t.addEventListener('click', () => buka(t)));
-    document.getElementById('batal').addEventListener('click', tutup);
-    backdrop.addEventListener('click', tutup);
-    document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !sheet.hidden) tutup(); });
-  </script>
-  
-  <?php if ($pesan): ?>
-  <script>
-    setTimeout(function () {
-      var t = document.getElementById('toast');
-      if (t) t.parentNode.remove();
-    }, 3000);
-  </script>
-<?php endif; ?>
+  <script src="/assets/js/akun-hapus.js"></script>
+<script src="/assets/js/sheet-handle.js?v=2"></script>
 </body>
 </html>

@@ -15,6 +15,7 @@ use App\Models\AkumulasiPoin;
 class PenebusanController
 {
     // Use case (4a): lihat riwayat penebusan seluruh siswa
+    // Use case (4a): lihat riwayat penebusan seluruh siswa, disaring per status
     public function index(Request $request): void
     {
         Auth::requireRole(['kesiswaan', 'guru', 'kepala_sekolah']);
@@ -22,14 +23,19 @@ class PenebusanController
         $flash = $_SESSION['flash'] ?? null;
         unset($_SESSION['flash']);
 
+        $status = (string) $request->input('status', 'pending');
+        if (!in_array($status, ['pending', 'selesai', 'ditolak'], true)) {
+            $status = 'pending';
+        }
+
         $page  = max(1, (int) $request->input('page', 1));
-        $hasil = Penebusan::paginate($page, 20);
+        $hasil = Penebusan::paginate($page, 10, $status);
 
         Response::view('penebusan/index', [
             'daftarPenebusan' => $hasil['data'],
             'currentPage'     => $hasil['page'],
             'totalPages'      => $hasil['totalPages'],
-            'totalData'       => $hasil['total'],
+            'status'          => $status,
             'pesan'           => $flash['message'] ?? null,
         ]);
     }
@@ -61,7 +67,7 @@ class PenebusanController
         $old    = $_SESSION['old'] ?? [];
         unset($_SESSION['errors'], $_SESSION['old']);
 
-        $daftarKelas = array_map(fn($k) => ['id' => $k['id'], 'nama' => $k['nama_kelas']], Kelas::all());
+        $daftarKelas = array_map(fn($k) => ['id' => $k['id'], 'nama' => $k['nama_kelas']], Kelas::aktif());
         $poinSemuaSiswa = AkumulasiPoin::semuaSiswa();
         $daftarSiswa    = array_map(function ($s) use ($poinSemuaSiswa) {
             $s['poin_tersedia'] = $poinSemuaSiswa[(int) $s['id']] ?? 0.0;
@@ -192,6 +198,6 @@ class PenebusanController
 
         Penebusan::updateStatus((int) $id, $keputusan, $poinTerpakai);
 
-        Response::withMessage('/penebusan', 'success', 'Verifikasi penebusan berhasil disimpan.');
+        Response::withMessage('/penebusan', 'success', $keputusan === 'selesai' ? 'Penebusan ditandai selesai.' : 'Penebusan ditolak.');
     }
 }

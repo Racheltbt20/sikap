@@ -29,6 +29,7 @@ class SiswaController
             'nama'   => $k['nama_kelas'],
             'jumlah' => (int) $k['jumlah_siswa'],
             'wali'   => $k['nama_wali_kelas'] ?? 'Belum ada wali',
+            'aktif'  => (int) $k['aktif'],
         ], Kelas::allWithJumlahSiswa());
 
         Response::view('siswa/pilih-kelas', [
@@ -60,7 +61,7 @@ class SiswaController
         ], Siswa::byKelas((int) $idKelas));
 
         Response::view('siswa/index', [
-            'kelas'  => ['id' => $kelas['id'], 'nama' => $kelas['nama_kelas']],
+            'kelas'  => ['id' => $kelas['id'], 'nama' => $kelas['nama_kelas'], 'wali' => $kelas['nama_wali_kelas'] ?? null],
             'daftar' => $daftarSiswa,
             'pesan'  => $flash['message'] ?? null,
         ]);
@@ -207,7 +208,7 @@ class SiswaController
                 'kelas_id' => $old['kelas_id'] ?? $siswa['kelas_id'],
                 'absen'    => $old['absen'] ?? $siswa['no_absen'],
             ],
-            'kelasList' => array_map(fn($k) => ['id' => $k['id'], 'nama' => $k['nama_kelas']], Kelas::all()),
+            'kelasList' => array_map(fn($k) => ['id' => $k['id'], 'nama' => $k['nama_kelas']], Kelas::aktif((int) $siswa['kelas_id'])),
             'errors'    => $errors,
         ]);
     }

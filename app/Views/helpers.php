@@ -101,8 +101,8 @@ if (!function_exists('format_tanggal_kejadian')) {
 
         $parts = [];
         foreach ($groups as $key => $hariList) {
-            [, $m] = explode('-', $key);
-            $parts[] = implode(', ', $hariList) . ' ' . $bulanNama[(int) $m];
+            [$y, $m] = explode('-', $key);
+            $parts[] = implode(', ', $hariList) . ' ' . $bulanNama[(int) $m] . ' ' . $y;
         }
 
         return implode(', ', $parts);
@@ -115,5 +115,14 @@ if (!function_exists('format_poin')) {
     {
         $formatted = rtrim(rtrim(number_format((float) $poin, 2, '.', ''), '0'), '.');
         return $formatted === '' ? '0' : $formatted;
+    }
+}
+
+if (!function_exists('asset')) {
+    // Tambahkan ?v=waktu-ubah-file, supaya file yang baru diubah langsung diambil browser
+    function asset(string $path): string
+    {
+        $file = __DIR__ . '/../../public' . $path;
+        return is_file($file) ? $path . '?v=' . filemtime($file) : $path;
     }
 }

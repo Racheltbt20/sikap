@@ -13,13 +13,13 @@ include __DIR__ . '/../partials/head.php';
 <div class="app page">
 
     <header class="pagebar">
-      <a href="/akun" class="pagebar__back" aria-label="Kembali">
+      <a href="/akun" class="pagebar__back" aria-label="Kembali" onclick="return pagebarBack(event, '/akun')">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
       </a>
       <h1 class="pagebar__title">Tambah Akun</h1>
     </header>
 
-    <form class="form form--edit" id="form-akun" method="post" action="/akun">
+    <form class="form form--edit" id="form-akun" method="post" action="/akun" data-ajax-submit>
       <?= \App\Core\Csrf::field() ?>
       <div class="form__body">
 
@@ -88,24 +88,6 @@ include __DIR__ . '/../partials/head.php';
     </form>
 </div>
 
-<script>
-// Cek password & verifikasi sama sebelum dikirim
-document.getElementById('form-akun').addEventListener('submit', function (ev) {
-  var pass = document.getElementById('password').value;
-  var verif = document.getElementById('verifikasi');
-  var field = document.getElementById('field-verifikasi');
-  var error = document.getElementById('error-verifikasi');
-
-  if (pass !== verif.value) {
-    ev.preventDefault();
-    field.classList.add('has-error');
-    error.textContent = 'Verifikasi password tidak sama.';
-    verif.focus();
-  } else {
-    field.classList.remove('has-error');
-    error.textContent = '';
-  }
-});
-</script>
+<script src="/assets/js/akun-tambah.js"></script>
 </body>
 </html>

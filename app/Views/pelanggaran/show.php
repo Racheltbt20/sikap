@@ -9,7 +9,7 @@ include __DIR__ . '/../partials/head.php';
 <div class="app page">
 
   <header class="pagebar">
-    <a class="pagebar__back" href="/pelanggaran" aria-label="Kembali">
+    <a class="pagebar__back" href="/pelanggaran" aria-label="Kembali" onclick="return pagebarBack(event, '/pelanggaran')">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
     </a>
     <h1 class="pagebar__title">Detail Pelanggaran</h1>
@@ -29,7 +29,8 @@ include __DIR__ . '/../partials/head.php';
     <h2 class="section__title section__title--flush">Foto Bukti</h2>
     <div class="photo-box">
       <?php if (!empty($p['foto_bukti'])): ?>
-        <img src="/uploads/bukti/<?= e($p['foto_bukti']) ?>" alt="Foto bukti pelanggaran">
+        <img src="/uploads/bukti/<?= e($p['foto_bukti']) ?>" alt="Foto bukti pelanggaran"
+             data-zoom tabindex="0" role="button">
       <?php else: ?>
         <span>Foto bukti pelanggaran</span>
       <?php endif; ?>
@@ -37,5 +38,6 @@ include __DIR__ . '/../partials/head.php';
   </main>
 
 </div>
+<script src="/assets/js/foto-viewer.js?v=1"></script>
 </body>
 </html>

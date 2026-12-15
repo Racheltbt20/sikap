@@ -11,7 +11,6 @@ use App\Controllers\AkunController;
 use App\Controllers\JenisPelanggaranController;
 use App\Controllers\JenisPenebusanController;
 use App\Controllers\RekapitulasiPelanggaranController;
-use App\Controllers\LainnyaController;
 
 // ===== AUTH =====
 $router->get('/', [AuthController::class, 'root']);
@@ -81,5 +80,3 @@ $router->put('/jenis-penebusan/{id}', [JenisPenebusanController::class, 'update'
 $router->get('/rekapitulasi-pelanggaran', [RekapitulasiPelanggaranController::class, 'index']);
 $router->get('/rekapitulasi-pelanggaran/export', [RekapitulasiPelanggaranController::class, 'export']);
 
-// ===== LAINNYA =====
-$router->get('/lainnya', [LainnyaController::class, 'index']);

@@ -12,13 +12,13 @@ include __DIR__ . '/../partials/head.php';
   <div class="page page--full">
 
     <header class="pagebar">
-      <a href="/jenis-penebusan" class="pagebar__back" aria-label="Kembali">
+      <a href="/jenis-penebusan" class="pagebar__back" aria-label="Kembali" onclick="return pagebarBack(event, '/jenis-penebusan')">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
       </a>
       <h1 class="pagebar__title">Edit Jenis Penebusan</h1>
     </header>
 
-    <form class="form form--edit" method="post" action="/jenis-penebusan/<?= (int) $penebusan['id'] ?>">
+    <form class="form form--edit" method="post" action="/jenis-penebusan/<?= (int) $penebusan['id'] ?>" data-ajax-submit>
       <?= \App\Core\Csrf::field() ?>
       <input type="hidden" name="_method" value="PUT">
       <div class="form__body">

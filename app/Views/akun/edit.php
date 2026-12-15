@@ -11,13 +11,13 @@ $roles = ['kesiswaan' => 'Kesiswaan', 'guru' => 'Guru', 'kepala_sekolah' => 'Kep
   <div class="page">
 
     <header class="pagebar">
-      <a href="/akun" class="pagebar__back" aria-label="Kembali">
+      <a href="/akun" class="pagebar__back" aria-label="Kembali" onclick="return pagebarBack(event, '/akun')">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
       </a>
       <h1 class="pagebar__title">Edit Akun</h1>
     </header>
 
-    <form class="page__body page__body--no-nav" method="post" action="/akun/<?= (int) $akun['id'] ?>">
+    <form class="page__body page__body--no-nav" method="post" action="/akun/<?= (int) $akun['id'] ?>" data-ajax-submit>
       <?= \App\Core\Csrf::field() ?>
       <input type="hidden" name="_method" value="PUT">
 
@@ -84,35 +84,6 @@ $roles = ['kesiswaan' => 'Kesiswaan', 'guru' => 'Guru', 'kepala_sekolah' => 'Kep
   </div>
 </div>
 
-<script>
-// Tombol mata: tampil/sembunyikan password
-document.querySelectorAll('.field__toggle').forEach(function (btn) {
-  btn.addEventListener('click', function () {
-    var input = btn.closest('.field__control').querySelector('.field__input');
-    var show = input.type === 'password';
-    input.type = show ? 'text' : 'password';
-    btn.setAttribute('aria-pressed', show ? 'true' : 'false');
-    btn.setAttribute('aria-label', show ? 'Sembunyikan password' : 'Tampilkan password');
-  });
-});
-
-// Cek password & verifikasi sama sebelum dikirim
-document.querySelector('form').addEventListener('submit', function (ev) {
-  var pass = document.getElementById('password').value;
-  var verif = document.getElementById('verifikasi').value;
-  var field = document.getElementById('field-verifikasi');
-  var error = document.getElementById('error-verifikasi');
-
-  if (pass !== verif) {
-    ev.preventDefault();
-    field.classList.add('has-error');
-    error.textContent = 'Verifikasi password tidak sama.';
-    document.getElementById('verifikasi').focus();
-  } else {
-    field.classList.remove('has-error');
-    error.textContent = '';
-  }
-});
-</script>
+<script src="/assets/js/akun-edit.js"></script>
 </body>
 </html>

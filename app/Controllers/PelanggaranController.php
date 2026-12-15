@@ -23,7 +23,7 @@ class PelanggaranController
 
         $page = max(1, (int) $request->input('page', 1));
 
-        $hasil = Pelanggaran::paginate($page, 20);
+        $hasil = Pelanggaran::paginate($page, 10);
 
         Response::view('pelanggaran/index', [
             'daftarPelanggaran' => $hasil['data'],
@@ -78,7 +78,7 @@ class PelanggaranController
         $old    = $_SESSION['old'] ?? [];
         unset($_SESSION['errors'], $_SESSION['old']);
 
-        $daftarKelas = array_map(fn($k) => ['id' => $k['id'], 'nama' => $k['nama_kelas']], Kelas::all());
+        $daftarKelas = array_map(fn($k) => ['id' => $k['id'], 'nama' => $k['nama_kelas']], Kelas::aktif());
         $daftarSiswa = Siswa::all();
         $daftarKategori = JenisPelanggaran::daftarKategori();
         $daftarJenis = array_map(fn($j) => [

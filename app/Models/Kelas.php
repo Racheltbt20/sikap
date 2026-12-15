@@ -31,8 +31,24 @@ class Kelas
             'SELECT kelas.*, users.nama AS nama_wali_kelas
              FROM kelas
              LEFT JOIN users ON users.id = kelas.wali_kelas_id
+             ORDER BY kelas.aktif DESC, kelas.nama_kelas ASC'
+        );
+        return $stmt->fetchAll();
+    }
+
+    // Kelas yang aktif, untuk dropdown. $sertakanId = kelas nonaktif yang tetap
+    // harus muncul (misalnya kelas siswa yang sedang diedit).
+    public static function aktif(?int $sertakanId = null): array
+    {
+        $db = Database::getConnection();
+        $stmt = $db->prepare(
+            'SELECT kelas.*, users.nama AS nama_wali_kelas
+             FROM kelas
+             LEFT JOIN users ON users.id = kelas.wali_kelas_id
+             WHERE kelas.aktif = 1 OR kelas.id = :id
              ORDER BY kelas.nama_kelas ASC'
         );
+        $stmt->execute(['id' => $sertakanId ?? 0]);
         return $stmt->fetchAll();
     }
 
@@ -60,7 +76,7 @@ class Kelas
              LEFT JOIN users ON users.id = kelas.wali_kelas_id
              LEFT JOIN siswa ON siswa.kelas_id = kelas.id
              GROUP BY kelas.id
-             ORDER BY kelas.nama_kelas ASC'
+             ORDER BY kelas.aktif DESC, kelas.nama_kelas ASC'
         );
         return $stmt->fetchAll();
     }
@@ -101,10 +117,15 @@ class Kelas
         return (int) $db->lastInsertId();
     }
 
-    public static function update(int $id, string $namaKelas, ?int $waliKelasId): void
+    public static function update(int $id, string $namaKelas, ?int $waliKelasId, bool $aktif = true): void
     {
         $db = Database::getConnection();
-        $stmt = $db->prepare('UPDATE kelas SET nama_kelas = :nama, wali_kelas_id = :wali WHERE id = :id');
-        $stmt->execute(['nama' => $namaKelas, 'wali' => $waliKelasId, 'id' => $id]);
+        $stmt = $db->prepare('UPDATE kelas SET nama_kelas = :nama, wali_kelas_id = :wali, aktif = :aktif WHERE id = :id');
+        $stmt->execute([
+            'nama'  => $namaKelas,
+            'wali'  => $waliKelasId,
+            'aktif' => $aktif ? 1 : 0,
+            'id'    => $id,
+        ]);
     }
 }

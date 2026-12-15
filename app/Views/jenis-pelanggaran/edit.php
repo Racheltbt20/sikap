@@ -22,13 +22,13 @@ include __DIR__ . '/../partials/head.php';
   <div class="page page--full">
 
     <header class="pagebar">
-      <a href="/jenis-pelanggaran" class="pagebar__back" aria-label="Kembali">
+      <a href="/jenis-pelanggaran" class="pagebar__back" aria-label="Kembali" onclick="return pagebarBack(event, '/jenis-pelanggaran')">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
       </a>
       <h1 class="pagebar__title">Edit Jenis Pelanggaran</h1>
     </header>
 
-    <form class="form form--edit" method="post" action="/jenis-pelanggaran/<?= (int) $jenis['id'] ?>">
+    <form class="form form--edit" method="post" action="/jenis-pelanggaran/<?= (int) $jenis['id'] ?>" data-ajax-submit>
       <?= \App\Core\Csrf::field() ?>
       <input type="hidden" name="_method" value="PUT">
       <div class="form__body">
@@ -83,21 +83,6 @@ include __DIR__ . '/../partials/head.php';
   </div>
 </div>
 
-<script>
-(function () {
-  var sel = document.getElementById('kategori');
-  var box = document.getElementById('field-kategori-baru');
-  var input = document.getElementById('kategori_baru');
-
-  function sinkron() {
-    var baru = sel.value === '__baru__';
-    box.hidden = !baru;
-    input.required = baru;
-    if (!baru) input.value = '';
-  }
-  sel.addEventListener('change', sinkron);
-  sinkron();
-})();
-</script>
+<script src="/assets/js/jenis-pelanggaran-form.js"></script>
 </body>
 </html>

@@ -34,6 +34,7 @@ class Response
     public static function withMessage(string $path, string $type, string $message): void
     {
         $_SESSION['flash'] = ['type' => $type, 'message' => $message];
+        $_SESSION['flash_tipe'] = $type;
         self::redirect($path);
     }
 

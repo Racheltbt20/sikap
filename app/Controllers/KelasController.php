@@ -116,6 +116,7 @@ class KelasController
                 'tingkat'   => $pisah['tingkat'],
                 'nama_sisa' => $pisah['sisa'],
                 'wali_id'   => $kelas['wali_kelas_id'],
+                'aktif'     => (int) $kelas['aktif'],
             ],
             'guru'          => $guruTersedia,
             'daftarTingkat' => Kelas::DAFTAR_TINGKAT,
@@ -123,6 +124,7 @@ class KelasController
     }
 
     // Use case (11): simpan perubahan data kelas
+    // Use case (11): simpan perubahan data kelas, termasuk status aktif
     public function update(Request $request, string $id): void
     {
         Auth::requireRole(['kesiswaan']);
@@ -136,39 +138,42 @@ class KelasController
         $tingkat     = trim((string) $request->input('tingkat', ''));
         $namaSisa    = trim((string) $request->input('nama_sisa', ''));
         $waliKelasId = (int) $request->input('wali_id');
+        $aktif       = (string) $request->input('aktif', '0') === '1';
 
         if (!in_array($tingkat, Kelas::DAFTAR_TINGKAT, true)) {
-            Response::withMessage('/kelas', 'error', 'Tingkat wajib dipilih.');
+            Response::withMessage('/kelas', 'error', 'Pilih tingkat dulu.');
             return;
         }
         if ($namaSisa === '') {
-            Response::withMessage('/kelas', 'error', 'Nama kelas wajib diisi.');
+            Response::withMessage('/kelas', 'error', 'Nama kelas harus diisi.');
             return;
         }
 
         $namaKelas = Kelas::gabungTingkat($tingkat, $namaSisa);
 
         if (Kelas::isNamaTaken($namaKelas, (int) $id)) {
-            Response::withMessage('/kelas', 'error', 'Nama kelas sudah digunakan kelas lain.');
+            Response::withMessage('/kelas', 'error', 'Nama kelas sudah dipakai.');
             return;
         }
 
         $waliBaru = null;
 
-        if ($waliKelasId > 0) {
+        // Kelas nonaktif otomatis melepas wali kelasnya, supaya guru itu
+        // bisa dipilih untuk kelas lain.
+        if ($aktif && $waliKelasId > 0) {
             $guruTersedia   = array_column(Kelas::guruBelumJadiWali(), 'id');
             $isWaliKelasIni = (int) $kelasLama['wali_kelas_id'] === $waliKelasId;
 
             if (!in_array($waliKelasId, $guruTersedia, true) && !$isWaliKelasIni) {
-                Response::withMessage('/kelas', 'error', 'Wali kelas yang dipilih sudah menjadi wali kelas lain.');
+                Response::withMessage('/kelas', 'error', 'Guru ini sudah menjadi wali kelas lain.');
                 return;
             }
 
             $waliBaru = $waliKelasId;
         }
 
-        Kelas::update((int) $id, $namaKelas, $waliBaru);
+        Kelas::update((int) $id, $namaKelas, $waliBaru, $aktif);
 
-        Response::withMessage('/kelas', 'success', 'Data kelas berhasil diperbarui.');
+        Response::withMessage('/kelas', 'success', $aktif ? 'Kelas berhasil diperbarui.' : 'Kelas berhasil dinonaktifkan.');
     }
 }

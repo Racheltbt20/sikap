@@ -23,9 +23,17 @@ class RekapitulasiPelanggaranController
 
         $daftarRekap = [];
         $sudahFilter = ($tanggalAwal !== '' && $tanggalAkhir !== '');
+        $currentPage = 1;
+        $totalPages  = 1;
 
         if ($sudahFilter) {
-            $daftarRekap = Pelanggaran::rekapitulasi($tanggalAwal, $tanggalAkhir, $tingkat !== '' ? $tingkat : null);
+            $semua = Pelanggaran::rekapitulasi($tanggalAwal, $tanggalAkhir, $tingkat !== '' ? $tingkat : null);
+
+            // Pagination: hasil sudah dikelompokkan per siswa, jadi dipotong per 20 siswa
+            $perPage     = 10;
+            $totalPages  = max(1, (int) ceil(count($semua) / $perPage));
+            $currentPage = min(max(1, (int) $request->input('page', 1)), $totalPages);
+            $daftarRekap = array_slice($semua, ($currentPage - 1) * $perPage, $perPage);
         }
 
         Response::view('rekapitulasi-pelanggaran/index', [
@@ -34,6 +42,8 @@ class RekapitulasiPelanggaranController
             'filterTingkat' => $tingkat,
             'tanggalAwal'   => $tanggalAwal,
             'tanggalAkhir'  => $tanggalAkhir,
+            'currentPage'   => $currentPage,
+            'totalPages'    => $totalPages,
             'pesan'         => $flash['message'] ?? null,
         ]);
     }
@@ -47,7 +57,7 @@ class RekapitulasiPelanggaranController
         $tanggalAkhir = trim((string) $request->input('tanggal_akhir', ''));
 
         if ($tanggalAwal === '' || $tanggalAkhir === '') {
-            Response::withMessage('/rekapitulasi-pelanggaran', 'error', 'Pilih rentang tanggal terlebih dahulu.');
+            Response::withMessage('/rekapitulasi-pelanggaran', 'error', 'Pilih rentang tanggal dulu.');
             return;
         }
 

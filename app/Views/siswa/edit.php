@@ -17,13 +17,13 @@ include __DIR__ . '/../partials/head.php';
 <div class="app page">
 
   <header class="pagebar">
-    <a class="pagebar__back" href="/kelas/<?= urlencode((string) $siswa['kelas_id']) ?>/siswa" aria-label="Kembali">
+    <a class="pagebar__back" href="/kelas/<?= urlencode((string) $siswa['kelas_id']) ?>/siswa" aria-label="Kembali" onclick="return pagebarBack(event, '/kelas/<?= urlencode((string) $siswa['kelas_id']) ?>/siswa')">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
     </a>
     <h1 class="pagebar__title">Edit Data Siswa</h1>
   </header>
 
-  <form class="form" method="post" action="/siswa/<?= (int) $siswa['id'] ?>">
+  <form class="form" method="post" action="/siswa/<?= (int) $siswa['id'] ?>" data-ajax-submit>
     <?= \App\Core\Csrf::field() ?>
     <input type="hidden" name="_method" value="PUT">
 

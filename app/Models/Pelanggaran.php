@@ -115,6 +115,24 @@ class Pelanggaran
         return $stmt->fetch() ?: null;
     }
 
+    // Angka untuk kartu statistik di Beranda
+    public static function hitungStatistik(): array
+    {
+        $db  = Database::getConnection();
+        $row = $db->query(
+            "SELECT COUNT(*) AS total,
+                    COALESCE(SUM(YEAR(tanggal) = YEAR(CURDATE()) AND MONTH(tanggal) = MONTH(CURDATE())), 0) AS bulan_ini,
+                    COALESCE(SUM(tanggal = CURDATE()), 0) AS hari_ini
+             FROM pelanggaran"
+        )->fetch();
+
+        return [
+            'total'     => (int) $row['total'],
+            'bulan_ini' => (int) $row['bulan_ini'],
+            'hari_ini'  => (int) $row['hari_ini'],
+        ];
+    }
+
     public static function create(int $siswaId, int $userId, int $jenisPelanggaranId, float $poin, string $tanggal, ?string $fotoBukti): int
     {
         $db = Database::getConnection();

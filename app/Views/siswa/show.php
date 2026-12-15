@@ -28,7 +28,7 @@ include __DIR__ . '/../partials/head.php';
   <div class="app page">
 
     <header class="pagebar">
-      <a class="pagebar__back" href="<?= e($back_url) ?>" aria-label="Kembali">
+      <a class="pagebar__back" href="<?= e($back_url) ?>" aria-label="Kembali" onclick="return pagebarBack(event, '<?= e($back_url) ?>')">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
       </a>
       <h1 class="pagebar__title">Detail Siswa</h1>
@@ -97,20 +97,7 @@ include __DIR__ . '/../partials/head.php';
     </main>
   </div>
 
-  <script>
-    // Pindah antara Riwayat Pelanggaran dan Riwayat Penebusan
-    const tabs = document.querySelectorAll('.tab');
-    tabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        tabs.forEach(t => {
-          const aktif = t === tab;
-          t.classList.toggle('is-active', aktif);
-          t.setAttribute('aria-selected', aktif);
-          document.getElementById(t.getAttribute('aria-controls')).hidden = !aktif;
-        });
-      });
-    });
-  </script>
+  <script src="/assets/js/siswa-show.js"></script>
 <?php $toastClass = 'toast-wrap--no-nav'; // halaman ini tanpa bottom-nav dan tanpa FAB
 include __DIR__ . '/../partials/toast.php'; ?>
 </body>
