@@ -35,7 +35,7 @@ class JenisPenebusan
         return (bool) $stmt->fetch();
     }
 
-    public static function create(string $namaTugas, float $poin): int
+    public static function tambahJenisPen(string $namaTugas, float $poin): int
     {
         $db = Database::getConnection();
         $stmt = $db->prepare('INSERT INTO jenis_penebusan (nama_tugas, poin_penebusan) VALUES (:nama, :poin)');

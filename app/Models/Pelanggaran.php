@@ -133,7 +133,7 @@ class Pelanggaran
         ];
     }
 
-    public static function create(int $siswaId, int $userId, int $jenisPelanggaranId, float $poin, string $tanggal, ?string $fotoBukti): int
+    public static function tambahPelanggaran(int $siswaId, int $userId, int $jenisPelanggaranId, float $poin, string $tanggal, ?string $fotoBukti): int
     {
         $db = Database::getConnection();
         $stmt = $db->prepare(

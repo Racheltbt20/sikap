@@ -66,7 +66,7 @@ class Siswa
         return (bool) $stmt->fetch();
     }
 
-    public static function create(string $nama, int $kelasId, int $noAbsen): int
+    public static function tambahSiswa(string $nama, int $kelasId, int $noAbsen): int
     {
         $db = Database::getConnection();
         $stmt = $db->prepare('INSERT INTO siswa (nama, kelas_id, no_absen) VALUES (:nama, :kelas_id, :no_absen)');

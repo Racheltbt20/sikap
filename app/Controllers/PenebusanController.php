@@ -99,7 +99,7 @@ class PenebusanController
     }
 
     // Use case (5): catat penebusan poin, HANYA Bidang Kesiswaan
-    public function store(Request $request): void
+    public function tambahPenebusan(Request $request): void
     {
         Auth::requireRole(['kesiswaan']);
 
@@ -145,13 +145,13 @@ class PenebusanController
         // Tanggal otomatis hari ini, sama seperti pola di Catat Pelanggaran
         $tanggalAwal = date('Y-m-d');
 
-        Penebusan::create($siswaId, (int) Auth::id(), $jenisPenebusanId, (float) $jenisPenebusan['poin_penebusan'], $tanggalAwal);
+        Penebusan::tambahPenebusan($siswaId, (int) Auth::id(), $jenisPenebusanId, (float) $jenisPenebusan['poin_penebusan'], $tanggalAwal);
 
         Response::withMessage('/penebusan', 'success', 'Penebusan berhasil dicatat, menunggu verifikasi.');
     }
 
     // Use case (6): verifikasi tugas penebusan, HANYA Bidang Kesiswaan
-    public function verifikasi(Request $request, string $id): void
+    public function verifikasiTugas(Request $request, string $id): void
     {
         Auth::requireRole(['kesiswaan']);
 
@@ -196,7 +196,7 @@ class PenebusanController
             $poinTerpakai = min((float) $penebusan['poin_penebusan'], $poinTersedia);
         }
 
-        Penebusan::updateStatus((int) $id, $keputusan, $poinTerpakai);
+        Penebusan::verifikasiTugas((int) $id, $keputusan, $poinTerpakai);
 
         Response::withMessage('/penebusan', 'success', $keputusan === 'selesai' ? 'Penebusan ditandai selesai.' : 'Penebusan ditolak.');
     }

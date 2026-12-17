@@ -47,7 +47,7 @@ class JenisPelanggaranController
     }
 
     // Use case (18): tambah jenis pelanggaran
-    public function store(Request $request): void
+    public function tambahJenisPel(Request $request): void
     {
         Auth::requireRole(['kesiswaan']);
 
@@ -71,7 +71,7 @@ class JenisPelanggaranController
             return;
         }
 
-        JenisPelanggaran::create($kategori, $namaInput, $poin);
+        JenisPelanggaran::tambahJenis($kategori, $namaInput, $poin);
 
         Response::withMessage('/jenis-pelanggaran', 'success', 'Jenis pelanggaran berhasil ditambahkan.');
     }

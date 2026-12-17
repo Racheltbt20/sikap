@@ -42,7 +42,7 @@ class KelasController
     }
 
     // Use case (10): simpan data kelas baru, HANYA Bidang Kesiswaan
-    public function store(Request $request): void
+    public function tambahKelas(Request $request): void
     {
         Auth::requireRole(['kesiswaan']);
 
@@ -81,7 +81,7 @@ class KelasController
             return;
         }
 
-        Kelas::create($namaKelas, $waliKelasId);
+        Kelas::tambahKelas($namaKelas, $waliKelasId);
 
         Response::withMessage('/kelas', 'success', 'Data kelas berhasil ditambahkan.');
     }

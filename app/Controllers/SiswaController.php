@@ -142,7 +142,7 @@ class SiswaController
     }
 
     // Use case (12): tambah data siswa - Bidang Kesiswaan maupun Guru
-    public function store(Request $request): void
+    public function tambahSiswa(Request $request): void
     {
         Auth::requireRole(['kesiswaan', 'guru']);
 
@@ -181,7 +181,7 @@ class SiswaController
             return;
         }
 
-        Siswa::create($nama, $kelasId, $noAbsen);
+        Siswa::tambahSiswa($nama, $kelasId, $noAbsen);
 
         Response::withMessage("/kelas/{$kelasId}/siswa", 'success', 'Data siswa berhasil ditambahkan.');
     }

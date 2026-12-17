@@ -103,7 +103,7 @@ class Penebusan
         return (int) $db->query("SELECT COUNT(*) AS total FROM penebusan WHERE status = 'pending'")->fetch()['total'];
     }
 
-    public static function create(int $siswaId, int $userId, int $jenisPenebusanId, float $poin, string $tanggalAwal): int
+    public static function tambahPenebusan(int $siswaId, int $userId, int $jenisPenebusanId, float $poin, string $tanggalAwal): int
     {
         $db = Database::getConnection();
         $stmt = $db->prepare(
@@ -122,7 +122,7 @@ class Penebusan
 
     // $poinTerpakai WAJIB diisi kalau $status = 'selesai' (dikunci selamanya, nggak dihitung ulang
     // lagi setelah ini). Dibiarin null buat status 'ditolak', karena nggak ada poin yang kepake.
-    public static function updateStatus(int $id, string $status, ?float $poinTerpakai = null): void
+    public static function verifikasiTugas(int $id, string $status, ?float $poinTerpakai = null): void
     {
         $db = Database::getConnection();
         $tanggalSelesai = in_array($status, ['selesai', 'ditolak'], true) ? date('Y-m-d') : null;

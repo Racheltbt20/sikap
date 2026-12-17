@@ -40,7 +40,7 @@ class AkunController
     }
 
     // Use case (15): simpan akun baru
-    public function store(Request $request): void
+    public function tambahAkun(Request $request): void
     {
         Auth::requireRole(['kesiswaan']);
 
@@ -91,7 +91,7 @@ class AkunController
             return;
         }
 
-        User::create($nama, $username, $password, $role);
+        User::tambahAkun($nama, $username, $password, $role);
 
         Response::withMessage('/akun', 'success', 'Akun berhasil dibuat.');
     }

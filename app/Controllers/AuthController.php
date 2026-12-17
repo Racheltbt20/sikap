@@ -47,7 +47,7 @@ class AuthController
             return;
         }
 
-        $user = User::verifyCredentials($username, $password);
+        $user = User::login($username, $password);
 
         if ($user === null) {
             // Sesuai keterangan sequence diagram (1): pesan error generik,

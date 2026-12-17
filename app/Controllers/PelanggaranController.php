@@ -115,7 +115,7 @@ class PelanggaranController
     }
 
     // Use case (3): catat pelanggaran siswa
-    public function store(Request $request): void
+    public function tambahPelanggaran(Request $request): void
     {
         Auth::requireRole(['kesiswaan', 'guru', 'kepala_sekolah']);
 
@@ -163,7 +163,7 @@ class PelanggaranController
         // Tanggal otomatis hari ini - lihat poin 2 di atas, form tidak punya input tanggal manual
         $tanggal = date('Y-m-d');
 
-        Pelanggaran::create(
+        Pelanggaran::tambahPelanggaran(
             $siswaId,
             (int) Auth::id(),
             $jenisPelanggaranId,

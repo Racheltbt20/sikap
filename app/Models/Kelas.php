@@ -109,7 +109,7 @@ class Kelas
         return (bool) $stmt->fetch();
     }
 
-    public static function create(string $namaKelas, ?int $waliKelasId): int
+    public static function tambahKelas(string $namaKelas, ?int $waliKelasId): int
     {
         $db = Database::getConnection();
         $stmt = $db->prepare('INSERT INTO kelas (nama_kelas, wali_kelas_id) VALUES (:nama, :wali)');

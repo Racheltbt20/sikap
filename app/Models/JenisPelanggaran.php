@@ -57,7 +57,7 @@ class JenisPelanggaran
         return (bool) $stmt->fetch();
     }
 
-    public static function create(string $kategori, string $nama, float $poin): int
+    public static function tambahJenis(string $kategori, string $nama, float $poin): int
     {
         $db = Database::getConnection();
         $stmt = $db->prepare(

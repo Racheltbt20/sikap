@@ -45,7 +45,7 @@ class JenisPenebusanController
     }
 
     // Use case (21): tambah jenis penebusan
-    public function store(Request $request): void
+    public function tambahJenisPen(Request $request): void
     {
         Auth::requireRole(['kesiswaan']);
 
@@ -73,7 +73,7 @@ class JenisPenebusanController
             return;
         }
 
-        JenisPenebusan::create($namaTugas, $poin);
+        JenisPenebusan::tambahJenisPen($namaTugas, $poin);
 
         Response::withMessage('/jenis-penebusan', 'success', 'Jenis penebusan berhasil ditambahkan.');
     }

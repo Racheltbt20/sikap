@@ -35,7 +35,7 @@ class User
 
     // Dipanggil dari AuthController::login(). Verifikasi password di sini,
     // bukan di Controller, biar logic "apa itu kredensial valid" terpusat di satu tempat.
-    public static function verifyCredentials(string $username, string $password): ?array
+    public static function login(string $username, string $password): ?array
     {
         $user = self::findByUsername($username);
 
@@ -81,7 +81,7 @@ class User
         return (bool) $stmt->fetch();
     }
 
-    public static function create(string $nama, string $username, string $password, string $role): int
+    public static function tambahAkun(string $nama, string $username, string $password, string $role): int
     {
         $db = Database::getConnection();
         $stmt = $db->prepare(

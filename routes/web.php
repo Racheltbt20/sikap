@@ -25,13 +25,13 @@ $router->get('/beranda', [BerandaController::class, 'index']);
 $router->get('/pelanggaran', [PelanggaranController::class, 'index']);
 $router->get('/pelanggaran/catat', [PelanggaranController::class, 'create']);
 $router->get('/pelanggaran/{id}', [PelanggaranController::class, 'show']);
-$router->post('/pelanggaran', [PelanggaranController::class, 'store']);
+$router->post('/pelanggaran', [PelanggaranController::class, 'tambahPelanggaran']);
 
 // ===== PENEBUSAN =====
 $router->get('/penebusan', [PenebusanController::class, 'index']);
 $router->get('/penebusan/catat', [PenebusanController::class, 'create']);
-$router->post('/penebusan', [PenebusanController::class, 'store']);
-$router->put('/penebusan/{id}/verifikasi', [PenebusanController::class, 'verifikasi']);
+$router->post('/penebusan', [PenebusanController::class, 'tambahPenebusan']);
+$router->put('/penebusan/{id}/verifikasi', [PenebusanController::class, 'verifikasiTugas']);
 
 // ===== SISWA =====
 $router->get('/siswa', [SiswaController::class, 'pilihKelas']);
@@ -41,21 +41,21 @@ $router->get('/siswa/{id}', [SiswaController::class, 'show']);
 $router->get('/siswa/{id}/edit', [SiswaController::class, 'edit']);
 $router->get('/siswa/{id}/riwayat-pelanggaran', [PelanggaranController::class, 'riwayatSiswa']);
 $router->get('/siswa/{id}/riwayat-penebusan', [PenebusanController::class, 'riwayatSiswa']);
-$router->post('/siswa', [SiswaController::class, 'store']);
+$router->post('/siswa', [SiswaController::class, 'tambahSiswa']);
 $router->put('/siswa/{id}', [SiswaController::class, 'update']);
 $router->delete('/siswa/{id}', [SiswaController::class, 'destroy']);
 
 // ===== KELAS =====
 $router->get('/kelas', [KelasController::class, 'index']);
 $router->get('/kelas/tambah', [KelasController::class, 'create']);
-$router->post('/kelas', [KelasController::class, 'store']);
+$router->post('/kelas', [KelasController::class, 'tambahKelas']);
 $router->get('/kelas/{id}/edit', [KelasController::class, 'edit']);
 $router->put('/kelas/{id}', [KelasController::class, 'update']);
 
 // ===== AKUN & PERAN PENGGUNA =====
 $router->get('/akun', [AkunController::class, 'index']);
 $router->get('/akun/tambah', [AkunController::class, 'create']);
-$router->post('/akun', [AkunController::class, 'store']);
+$router->post('/akun', [AkunController::class, 'tambahAkun']);
 $router->get('/akun/{id}/edit', [AkunController::class, 'edit']);
 $router->put('/akun/{id}', [AkunController::class, 'update']);
 $router->delete('/akun/{id}', [AkunController::class, 'destroy']);
@@ -65,14 +65,14 @@ $router->get('/jenis-pelanggaran', [JenisPelanggaranController::class, 'index'])
 $router->get('/jenis-pelanggaran/tambah', [JenisPelanggaranController::class, 'create']);        // baru
 $router->get('/jenis-pelanggaran/{id}/edit', [JenisPelanggaranController::class, 'edit']);        // baru
 $router->get('/jenis-pelanggaran/{id}/cek-penggunaan', [JenisPelanggaranController::class, 'cekPenggunaan']);
-$router->post('/jenis-pelanggaran', [JenisPelanggaranController::class, 'store']);
+$router->post('/jenis-pelanggaran', [JenisPelanggaranController::class, 'tambahJenisPel']);
 $router->put('/jenis-pelanggaran/{id}', [JenisPelanggaranController::class, 'update']);
 $router->delete('/jenis-pelanggaran/{id}', [JenisPelanggaranController::class, 'destroy']);
 
 // ===== JENIS PENEBUSAN =====
 $router->get('/jenis-penebusan', [JenisPenebusanController::class, 'index']);
 $router->get('/jenis-penebusan/tambah', [JenisPenebusanController::class, 'create']);
-$router->post('/jenis-penebusan', [JenisPenebusanController::class, 'store']);
+$router->post('/jenis-penebusan', [JenisPenebusanController::class, 'tambahJenisPen']);
 $router->get('/jenis-penebusan/{id}/edit', [JenisPenebusanController::class, 'edit']);
 $router->put('/jenis-penebusan/{id}', [JenisPenebusanController::class, 'update']);
 
